@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.arcrobotics.ftclib.command.CommandOpMode;
 import com.arcrobotics.ftclib.command.CommandScheduler;
 import com.arcrobotics.ftclib.command.InstantCommand;
@@ -12,6 +13,7 @@ import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences.IntakeSequence;
 import org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences.ShotSequence;
 import org.firstinspires.ftc.teamcode.Commands.Drive.ManualDrive;
@@ -35,6 +37,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Odometry.Odometry;
 import org.firstinspires.ftc.teamcode.Subsystems.Odometry.PinpointOdometry;
 import org.firstinspires.ftc.teamcode.Subsystems.Utils.TelemetrySubsystem;
 import org.firstinspires.ftc.teamcode.Utility.AutoFunctions;
+// import org.firstinspires.ftc.teamcode.Subsystems.Utils.Panels;
 
 import java.util.List;
 
@@ -58,6 +61,9 @@ public class RobotContainer {
     // Timing tracking
     private static ElapsedTime timer;
     public static ElapsedTime exectimer;
+
+    // Panels
+    // public static Panels Panels;
 
     // Gamepad wrappers
     public static GamepadEx driverOp;
@@ -127,6 +133,9 @@ public class RobotContainer {
 
         // Initialize telemetry subsystem
         telemetrySubsystem = new TelemetrySubsystem();
+
+        // Initialize Panels
+        // Panels = new Panels();
 
         // Clear any lingering scheduled commands
         CommandScheduler.getInstance().cancelAll();

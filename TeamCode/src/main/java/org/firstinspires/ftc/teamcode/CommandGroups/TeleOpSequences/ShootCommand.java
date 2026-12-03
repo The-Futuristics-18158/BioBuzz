@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.arcrobotics.ftclib.command.CommandBase;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
 
@@ -54,7 +56,7 @@ public class ShootCommand extends CommandBase {
         double currentFlywheelSpeed= shooter.GetFlywheelSpeed();
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
 
-        if(currentFlywheelSpeed>(myFlywheelSpeed-20) && currentFlywheelSpeed<(myFlywheelSpeed+20)) {
+        if(currentFlywheelSpeed>(myFlywheelSpeed-10) && currentFlywheelSpeed<(myFlywheelSpeed+10)) {
             atSpeed=true;
         }
     }
