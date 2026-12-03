@@ -23,13 +23,13 @@ public class ShootAll extends SequentialCommandGroup {
         addCommands(
                 // Add individual commands or nested command groups here
                 new ShotSequence(),
-                new Pause(1.5),
+                new Pause(1.25),
                 new ShotSequence(),
-                new Pause(1.5),
+                new Pause(1.25),
                 new ShotSequence(),
-                new Pause(1.5),
+                new Pause(1.25),
                 new ShotSequence(),
-                new Pause(1.5)
+                new Pause(1.25)
         );
     }
 }
