@@ -49,27 +49,27 @@ public class SoloGarden extends SequentialCommandGroup {
                         new MoveToPose(
                                 0.6,
                                 0.3,
-                                AutoFunctions.redVsBlue((new Pose2d(-1.56, 1.65, new Rotation2d(Math.toRadians(90))))))),
+                                AutoFunctions.redVsBlue((new Pose2d(-1.56, 1.68, new Rotation2d(Math.toRadians(90))))))),
 
                 //new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.9, new Rotation2d(Math.toRadians(180.0)))),
-                new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.3, new Rotation2d(Math.toRadians(180.0)))),
+                new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.2, new Rotation2d(Math.toRadians(180.0)))),
 
 
 
                 //Moves to other side of hive and shoots pollen into it
 //                new MoveToPose(2.0, 2.0, new Pose2d(1.2, 0.9, new Rotation2d(Math.toRadians(180.0)))),//Big move
 //                new MoveToPose(1.0, 1.0, new Pose2d(1.2, 0.2, new Rotation2d(Math.toRadians(180.0)))),
-                new MoveToPose(2.0, 1.0, new Pose2d(1.63, 0.3, new Rotation2d(Math.toRadians(180.0)))),//Bigger move
+                new MoveToPose(2.0, 1.0, new Pose2d(1.63, 0.25, new Rotation2d(Math.toRadians(180.0)))),//Bigger move
 
                 new ShootAll(),
 
-                //Takes pollen from a hive?
-                new MoveToPose(1.0, 1.0, new Pose2d(1.5, 0.35, new Rotation2d(Math.toRadians(20.0)))),
-                new IntakeSequence(),
-
-                //Moves to other side of hive and shoots again
-                new MoveToPose(1.0, 1.0, new Pose2d(1.56, 0.3, new Rotation2d(Math.toRadians(180.0)))),
-                new ShootAll(),
+//                //Takes pollen from a hive?
+//                new MoveToPose(1.0, 1.0, new Pose2d(1.5, 0.35, new Rotation2d(Math.toRadians(20.0)))),
+//                new IntakeSequence(),
+//
+//                //Moves to other side of hive and shoots again
+//                new MoveToPose(1.0, 1.0, new Pose2d(1.56, 0.3, new Rotation2d(Math.toRadians(180.0)))),
+//                new ShootAll(),
 
                 //?
                 new MoveToPose(1.0, 1.0, new Pose2d(1.2, 0.3, new Rotation2d(Math.toRadians(180.0)))),

@@ -40,7 +40,7 @@ public class ShootCommand extends CommandBase {
     public void initialize() {
         // Reset timers or initial states
         atSpeed=false;
-        setSpeed(1550.0);
+        setSpeed(1500.0);
     }
 
     /**
