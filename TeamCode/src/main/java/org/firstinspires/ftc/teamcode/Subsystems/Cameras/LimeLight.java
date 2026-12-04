@@ -3,7 +3,10 @@ package org.firstinspires.ftc.teamcode.Subsystems.Cameras;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+
+import java.util.List;
 
 /**
  * Limelight 3A vision subsystem responsible for AprilTag fiducial detection, targeting,
@@ -63,12 +66,17 @@ public class LimeLight extends SubsystemBase {
     /**
      * Retrieves the latest vision detection results from the Limelight camera.
      *
-     * @author gbuckholtz
+     * @author easdnadbs (Lonan)
      *
      * @return the latest LLResult containing fiducial results, botpose, and targeting metrics
      */
     public LLResult getLimeLightResults() {
         // Query the latest result from the Limelight driver
         return limeLight.getLatestResult();
+    }
+    public int numberOfTags(){
+        LLResult llResult = limeLight.getLatestResult();
+        List <LLResultTypes.FiducialResult> results = llResult.getFiducialResults();
+        return results.size();
     }
 }
