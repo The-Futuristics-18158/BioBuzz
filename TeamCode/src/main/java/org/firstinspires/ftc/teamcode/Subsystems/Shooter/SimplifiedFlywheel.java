@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.RobotContainer;
 
 /**
@@ -25,7 +27,8 @@ public class SimplifiedFlywheel extends SubsystemBase {
 
     // Flywheel target and actual velocity
     public static double targetSpeed;
-    private double CurrentSpeed;
+    private double leftCurrentSpeed;
+    private double rightCurrentSpeed;
     int ticksPerRev = 28; // as this motor’s spec has 28 pulses (ticks) per rotation
 
     /**
@@ -46,6 +49,10 @@ public class SimplifiedFlywheel extends SubsystemBase {
         // Set motors to coast when unpowered
         flywheelMotorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheelMotorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+
+        // Set PIDF for Flywheel Motors
+        flywheelMotorLeft.setVelocityPIDFCoefficients(50,0,0,13.1); // 30, 0, 0, 13.1 dialed in
+        flywheelMotorRight.setVelocityPIDFCoefficients(50,0,0,14.6); // 30, 0, 0, 14.6 dialed in
 
         // Initially zero the motor power
         flywheelMotorRight.setPower(0.0);
@@ -70,16 +77,21 @@ public class SimplifiedFlywheel extends SubsystemBase {
             flywheelMotorLeft.setPower(0.0);
         } else {
             // Calculate current velocity in RPM from encoder ticks per second
-            CurrentSpeed = flywheelMotorRight.getVelocity() * TICKSPStoRPM;
-            flywheelMotorRight.setVelocity((targetSpeed / 60) * ticksPerRev);
-            RobotContainer.telemetrySubsystem.addData("RPM Right", CurrentSpeed);
-            //left
-            CurrentSpeed = flywheelMotorLeft.getVelocity() * TICKSPStoRPM;
+            leftCurrentSpeed = flywheelMotorLeft.getVelocity() * TICKSPStoRPM;
             flywheelMotorLeft.setVelocity((targetSpeed / 60) * ticksPerRev);
-            RobotContainer.telemetrySubsystem.addData("RPM Left", CurrentSpeed);
-            RobotContainer.telemetrySubsystem.addData("Target RPM", targetSpeed);
-
+            rightCurrentSpeed = flywheelMotorRight.getVelocity() * TICKSPStoRPM;
+            flywheelMotorRight.setVelocity((targetSpeed / 60) * ticksPerRev);
+            //RobotContainer.telemetrySubsystem.addData("Target RPM", targetSpeed);
+            //RobotContainer.telemetrySubsystem.addData("RPM Left", leftCurrentSpeed);
+            //RobotContainer.telemetrySubsystem.addData("RPM Right", rightCurrentSpeed);
         }
+        // Add Flywheel target and Actual to Ftc Dashboard
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+        Telemetry dashboardTelemetry = dashboard.getTelemetry();
+        dashboardTelemetry.addData("Desired Flywheel Speed (RPM)", targetSpeed);
+        dashboardTelemetry.addData("Left Flywheel Speed (RPM)", leftCurrentSpeed);
+        dashboardTelemetry.addData("Right Flywheel Speed (RPM)", rightCurrentSpeed);
+        dashboardTelemetry.update();
     }
 
     /**
@@ -95,7 +107,7 @@ public class SimplifiedFlywheel extends SubsystemBase {
     }
 
     public double GetFlywheelSpeed() {
-        return CurrentSpeed;
+        return leftCurrentSpeed;
     }
 
 public void inkFlywheelSpeed(double newSpeed){
@@ -113,7 +125,7 @@ public void inkFlywheelSpeed(double newSpeed){
      */
     public double GetFlyWheelSpeed() {
         // Return current measured speed
-        return CurrentSpeed;
+        return leftCurrentSpeed;
     }
 
     /**

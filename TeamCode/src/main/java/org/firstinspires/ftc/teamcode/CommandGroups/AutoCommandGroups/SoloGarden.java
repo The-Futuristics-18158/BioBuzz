@@ -23,7 +23,7 @@ public class SoloGarden extends SequentialCommandGroup {
 
         addCommands (
                 // Was X = 1.59 Y Was -0.39
-                new InstantCommand(()-> RobotContainer.odometry.setCurrentPos(AutoFunctions.redVsBlue(new Pose2d(-1.56, 0.3, new Rotation2d(Math.toRadians(0.0)))))),
+                new InstantCommand(()-> RobotContainer.odometry.setCurrentPos(AutoFunctions.redVsBlue(new Pose2d(-1.56, 0.34, new Rotation2d(Math.toRadians(0.0)))))),
 
                 //shot sequence
 
@@ -48,18 +48,18 @@ public class SoloGarden extends SequentialCommandGroup {
                         new IntakeRunEndless(),
                         new MoveToPose(
                                 0.6,
-                                0.3,
-                                AutoFunctions.redVsBlue((new Pose2d(-1.56, 1.68, new Rotation2d(Math.toRadians(90))))))),
+                                1.0,
+                                AutoFunctions.redVsBlue((new Pose2d(-1.62, 1.68, new Rotation2d(Math.toRadians(90))))))),
 
                 //new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.9, new Rotation2d(Math.toRadians(180.0)))),
-                new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.2, new Rotation2d(Math.toRadians(180.0)))),
+                new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.25, new Rotation2d(Math.toRadians(180.0)))),
 
 
 
                 //Moves to other side of hive and shoots pollen into it
 //                new MoveToPose(2.0, 2.0, new Pose2d(1.2, 0.9, new Rotation2d(Math.toRadians(180.0)))),//Big move
 //                new MoveToPose(1.0, 1.0, new Pose2d(1.2, 0.2, new Rotation2d(Math.toRadians(180.0)))),
-                new MoveToPose(2.0, 1.0, new Pose2d(1.63, 0.25, new Rotation2d(Math.toRadians(180.0)))),//Bigger move
+                new MoveToPose(1.85, 2.0, new Pose2d(1.61, 0.25, new Rotation2d(Math.toRadians(180.0)))),//Bigger move
 
                 new ShootAll(),
 
