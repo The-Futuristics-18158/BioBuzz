@@ -77,6 +77,7 @@ public class LimeLight extends SubsystemBase {
     public int numberOfTags(){
         LLResult llResult = limeLight.getLatestResult();
         List <LLResultTypes.FiducialResult> results = llResult.getFiducialResults();
+        RobotContainer.telemetrySubsystem.addData("NumberOfTagsSeen", results.size());
         return results.size();
     }
 }
