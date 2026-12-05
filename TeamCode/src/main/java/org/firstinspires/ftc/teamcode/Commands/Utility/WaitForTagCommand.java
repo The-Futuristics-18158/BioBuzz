@@ -57,7 +57,7 @@ LimeLight limeLight;
     @Override
     public boolean isFinished() {
 
-        if (limeLight.numberOfTags() >=2) {
+        if (limeLight.numberOfTags() >=1) {
         return true;
         }
         else
