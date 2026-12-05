@@ -20,6 +20,9 @@ public class TemplateDynamicSequenceCommand extends CommandBase {
      * @author gbuckholtz
      */
     public TemplateDynamicSequenceCommand() {
+
+        // add subsystem requirements (if any) - for example:
+        //addRequirements(RobotContainer.drivesystem);
     }
 
     /**
@@ -32,7 +35,17 @@ public class TemplateDynamicSequenceCommand extends CommandBase {
         // Instantiate the dynamic sequence
         cmd = new SequentialCommandGroup();
 
-        // Initialize and start the sequence
+        // add first sequence
+        // cmd.addCommands(new InitialCommands);
+
+        // conditionally add next in sequence
+        // if (this)
+        // cmd.addCommands(new DoThis());
+        // else
+        // cmd.addCommands(new DoThat());
+
+
+        // initialize the sequence command
         cmd.initialize();
     }
 
