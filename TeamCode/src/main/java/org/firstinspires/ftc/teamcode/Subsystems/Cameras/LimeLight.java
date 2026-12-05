@@ -93,6 +93,9 @@ public class LimeLight extends SubsystemBase {
         return tagCount;
     }
 
+    public void resetTagSeenOnce() {
+        tagSeenOnce = false;
+    }
     public boolean hasTagSeenOnce(){
         return tagSeenOnce;
     }

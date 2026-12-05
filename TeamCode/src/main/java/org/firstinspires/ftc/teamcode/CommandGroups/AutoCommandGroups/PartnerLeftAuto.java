@@ -27,6 +27,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
     SequentialCommandGroup cmd;
     // Constructor
     public PartnerLeftAuto() {
+        RobotContainer.limeLight.resetTagSeenOnce();
         addCommands(
                 new InstantCommand(() -> RobotContainer.odometry.setCurrentPos(
                         AutoFunctions.redVsBlue(new Pose2d(1.6, 0.3, new Rotation2d(Math.toRadians(180.0)))))),
