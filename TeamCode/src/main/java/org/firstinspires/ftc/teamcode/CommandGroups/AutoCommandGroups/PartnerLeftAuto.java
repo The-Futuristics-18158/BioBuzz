@@ -58,41 +58,6 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
                 new MoveToPose(1.0, 1.0, new Pose2d(1.1, 1.4, new Rotation2d(Math.toRadians(180.0))))
         );
     }
-
-
-    @Override
-    public void initialize () {
-
-    }
-
-    @Override
-    public void execute(){
-
-    }
-
-    /**
-     * Checks if the dynamically constructed command sequence has completed.
-     *
-     * @author gbuckholtz
-     *
-     * @return true when the sequence is finished, false otherwise
-     */
-    @Override
-    public boolean isFinished() {
-        return false;
-    }
-
-    /**
-     * Ends the dynamic sequence when finished or interrupted.
-     *
-     * @author gbuckholtz
-     *
-     * @param interrupted true if interrupted by the scheduler
-     */
-    @Override
-    public void end(boolean interrupted) {
-
-    }
 }
 
 //Example MoveToPose
