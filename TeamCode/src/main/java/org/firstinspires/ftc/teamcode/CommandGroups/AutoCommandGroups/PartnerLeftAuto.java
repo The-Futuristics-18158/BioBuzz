@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.CommandGroups.AutoCommandGroups;
 
+import com.arcrobotics.ftclib.command.ConditionalCommand;
 import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.ParallelRaceGroup;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
@@ -19,69 +20,54 @@ import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.Utility.AutoFunctions;
 
 public class PartnerLeftAuto extends SequentialCommandGroup {
-
+    // this is the amount of time we can wait for our partner to tip the hive
+    // before we have to park
+    public static final double MAX_PARTNER_DELAY = 25.0;
     boolean TagSeen;
     SequentialCommandGroup cmd;
     // Constructor
     public PartnerLeftAuto() {
-    }
+        addCommands(
+                new InstantCommand(() -> RobotContainer.odometry.setCurrentPos(
+                        AutoFunctions.redVsBlue(new Pose2d(1.6, 0.3, new Rotation2d(Math.toRadians(180.0)))))),
 
-    @Override
-    public void initialize () {
-        TagSeen = false;
-        // Instantiate the dynamic sequence
-        cmd = new SequentialCommandGroup();
-
-        // add first sequence
-        // cmd.addCommands(new InitialCommands);
-
-        cmd.addCommands (
-                //Add commands
-                new InstantCommand(()-> RobotContainer.odometry.setCurrentPos(AutoFunctions.redVsBlue(new Pose2d(1.6, 0.3, new Rotation2d(Math.toRadians(180.0)))))),
-
-                //Wait for LimeLight
+                // 1. Wait for tag or timeout
                 new ParallelRaceGroup(
-                        new Pause(5.0),
+                        new Pause(MAX_PARTNER_DELAY),
                         new WaitForTagCommand()
-                ));
+                ),
 
-                if(RobotContainer.limeLight.hasTagSeenOnce()){
-            cmd.addCommands(
-                    new ShootAll(),
-                    new Pause(0.1),
-//                    new MoveToPose(1.0, 2.0, new Pose2d(1.2, 0.3, new Rotation2d(Math.toRadians(15.0)))),//REFINE
-//                    new MoveToPose(1.0, 2.0, new Pose2d(1.5, 0.38, new Rotation2d(Math.toRadians(15.0)))),//REFINE
-                    new ParallelRaceGroup(
-                            new IntakeRunEndless(),
-                            new Pause(5.0)
-                    ));
-        }
+                // 2. Evaluated ONLY after the ParallelRaceGroup finishes
+                new ConditionalCommand(
+                        new SequentialCommandGroup(
+                                new ShootAll(),
+                                new Pause(0.1),
+                                new MoveToPose(1.0, 2.0, new Pose2d(1.2, 0.3, new Rotation2d(Math.toRadians(15.0)))),
+                                new MoveToPose(1.0, 2.0, new Pose2d(1.5, 0.38, new Rotation2d(Math.toRadians(15.0)))),
+                                new ParallelRaceGroup(
+                                        new IntakeRunEndless(),
+                                        new Pause(5.0)
+                                )
+                        ),
+                        new InstantCommand(), // no-op when no tag was seen
+                        () -> RobotContainer.limeLight.hasTagSeenOnce()
+                ),
 
-        cmd.addCommands(
-
-
-//                new TurnTo(180.0, false, 5.0),
-//                new MoveToPose(1.0, 2.0, new Pose2d(1.6, 0.3, new Rotation2d(Math.toRadians(180.0)))),
-//                new ShootAll(),
-//                new Pause(0.5),
+                // 3. Always runs afterward (park)
                 new MoveToPose(1.0, 1.0, new Pose2d(1.1, 0.3, new Rotation2d(Math.toRadians(180.0)))),
                 new MoveToPose(1.0, 1.0, new Pose2d(1.1, 1.4, new Rotation2d(Math.toRadians(180.0))))
         );
-
-                // conditionally add next in sequence
-        // if (this)
-        // cmd.addCommands(new DoThis());
-        // else
-        // cmd.addCommands(new DoThat());
+    }
 
 
-        // initialize the sequence command
-        cmd.initialize();
+    @Override
+    public void initialize () {
+
     }
 
     @Override
     public void execute(){
-        cmd.execute();
+
     }
 
     /**
@@ -93,7 +79,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
      */
     @Override
     public boolean isFinished() {
-        return cmd.isFinished();
+        return false;
     }
 
     /**
@@ -105,7 +91,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
      */
     @Override
     public void end(boolean interrupted) {
-        cmd.end(interrupted);
+
     }
 }
 
