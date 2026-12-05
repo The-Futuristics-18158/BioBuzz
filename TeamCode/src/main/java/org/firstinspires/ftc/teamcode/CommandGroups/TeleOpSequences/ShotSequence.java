@@ -70,6 +70,7 @@ public class ShotSequence extends SequentialCommandGroup {
      */
     @Override
     public void end(boolean interrupted) {
+        super.end(interrupted);
         RobotContainer.kickerSubsystem.stop();
         RobotContainer.intake.intakeStop();
     }
