@@ -52,18 +52,12 @@ LimeLight limeLight;
      *
      * @author gbuckholtz
      *
-     * @return true when finished, false to continue executing
+     * @return true once a tag has been seen, false to continue waiting
      */
     @Override
     public boolean isFinished() {
 
-        if (limeLight.numberOfTags() >=1) {
-        return true;
-        }
-        else
-        {
-            return false;
-        }
+        return limeLight.hasTagSeenOnce();
     }
 
     /**

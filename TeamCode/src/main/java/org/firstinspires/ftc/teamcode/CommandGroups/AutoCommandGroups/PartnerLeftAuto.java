@@ -31,7 +31,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
                 new InstantCommand(() -> RobotContainer.odometry.setCurrentPos(
                         AutoFunctions.redVsBlue(new Pose2d(1.6, 0.3, new Rotation2d(Math.toRadians(180.0)))))),
 
-                // 1. Wait for tag or timeout
+                // 1. Recheck whether a tag has ever been seen until timeout
                 new ParallelRaceGroup(
                         new Pause(MAX_PARTNER_DELAY),
                         new WaitForTagCommand()
