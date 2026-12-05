@@ -57,7 +57,13 @@ LimeLight limeLight;
     @Override
     public boolean isFinished() {
 
-        return limeLight.hasTagSeenOnce();
+        if (limeLight.numberOfTags() >=1) {
+        return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     /**
