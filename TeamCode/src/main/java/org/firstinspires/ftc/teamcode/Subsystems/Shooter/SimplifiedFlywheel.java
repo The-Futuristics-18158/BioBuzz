@@ -51,8 +51,8 @@ public class SimplifiedFlywheel extends SubsystemBase {
         flywheelMotorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         // Set PIDF for Flywheel Motors
-        flywheelMotorLeft.setVelocityPIDFCoefficients(50,0,0,13.1); // 30, 0, 0, 13.1 dialed in
-        flywheelMotorRight.setVelocityPIDFCoefficients(50,0,0,14.6); // 30, 0, 0, 14.6 dialed in
+        flywheelMotorLeft.setVelocityPIDFCoefficients(60,0,0,13.1); // 30, 0, 0, 13.1 dialed in
+        flywheelMotorRight.setVelocityPIDFCoefficients(60,0,0,14.6); // 30, 0, 0, 14.6 dialed in
 
         // Initially zero the motor power
         flywheelMotorRight.setPower(0.0);

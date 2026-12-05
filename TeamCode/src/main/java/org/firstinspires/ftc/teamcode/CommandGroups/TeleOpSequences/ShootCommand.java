@@ -5,6 +5,7 @@ import com.arcrobotics.ftclib.command.CommandBase;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.RobotContainer;
+import org.firstinspires.ftc.teamcode.Subsystems.Shooter.InniOutti;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
 
 /**
@@ -16,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
 public class ShootCommand extends CommandBase {
 
     SimplifiedFlywheel shooter;
+    InniOutti inniOutti;
 
     private double myFlywheelSpeed;
 
@@ -31,6 +33,7 @@ public class ShootCommand extends CommandBase {
         // Add required subsystems (e.g., addRequirements(RobotContainer.drivesystem);)
         addRequirements(RobotContainer.shooter);
         shooter = RobotContainer.shooter;
+        inniOutti = RobotContainer.inniOutti;
     }
 
     /**
@@ -42,7 +45,12 @@ public class ShootCommand extends CommandBase {
     public void initialize() {
         // Reset timers or initial states
         atSpeed=false;
-        setSpeed(1465.0);
+        if (inniOutti.BLUE == inniOutti.getCurrentColour() || inniOutti.RED == inniOutti.getCurrentColour()){
+            setSpeed(2100.0);
+        } else {
+            setSpeed(1465.0);
+        }
+
     }
 
     /**
@@ -56,7 +64,7 @@ public class ShootCommand extends CommandBase {
         double currentFlywheelSpeed= shooter.GetFlywheelSpeed();
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
 
-        if(currentFlywheelSpeed>(myFlywheelSpeed-10) && currentFlywheelSpeed<(myFlywheelSpeed+10)) {
+        if(currentFlywheelSpeed>(myFlywheelSpeed-15) && currentFlywheelSpeed<(myFlywheelSpeed+15)) {
             atSpeed=true;
         }
     }

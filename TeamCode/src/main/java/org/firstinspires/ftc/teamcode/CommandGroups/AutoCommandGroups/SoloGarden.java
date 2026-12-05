@@ -37,19 +37,28 @@ public class SoloGarden extends SequentialCommandGroup {
 
                 new TurnTo(90.0, false, 1.0),
 
-//                new MoveToPose(
-//                        1.5,
-//                        1.0,
-//                        AutoFunctions.redVsBlue((new Pose2d(-1.54, 1.2, new Rotation2d(Math.toRadians(90)))))),
+                // Alternate - Change approach to from the front.
+                new MoveToPose(
+                        1.5,
+                        1.0,
+                        AutoFunctions.redVsBlue((new Pose2d(-1.20, 1.6, new Rotation2d(Math.toRadians(180)))))),
 
-               // Turn on Intake and Move to Corner of Garden
-
-                 new ParallelRaceGroup(
+                // Turn on Intake and Move to Corner of Garden - original
+                new ParallelRaceGroup(
                         new IntakeRunEndless(),
                         new MoveToPose(
-                                0.6,
+                                0.5,
                                 1.0,
-                                AutoFunctions.redVsBlue((new Pose2d(-1.62, 1.68, new Rotation2d(Math.toRadians(90))))))),
+                                AutoFunctions.redVsBlue((new Pose2d(-1.62, 1.6, new Rotation2d(Math.toRadians(180))))))),
+
+//               // Original - Turn on Intake and Move to Corner of Garden
+//                 new ParallelRaceGroup(
+//                        new IntakeRunEndless(),
+//                        new MoveToPose(
+//                                0.6,
+//                                1.0,
+//                                AutoFunctions.redVsBlue((new Pose2d(-1.62, 1.68, new Rotation2d(Math.toRadians(90))))))),
+
 
                 //new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.9, new Rotation2d(Math.toRadians(180.0)))),
                 new MoveToPose(1.0, 1.0, new Pose2d(-1.2, 0.25, new Rotation2d(Math.toRadians(180.0)))),
