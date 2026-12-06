@@ -26,6 +26,8 @@ public class InniOutti extends SubsystemBase {
     private final ColorSensor uptakeSensor;
 
     private int finalColour = NO_BALL;
+    private boolean hasCommandedPosition;
+    private double commandedPosition;
 
     /**
      * Initializes the shooter hood tilt subsystem, configures servo direction,
@@ -83,19 +85,29 @@ public class InniOutti extends SubsystemBase {
         return uptakeSensor.alpha() >= 40;
     }
 
-    public void setBallColour(int colour) {
+    public boolean setBallColour(int colour) {
+        double targetPosition;
         switch (colour) {
             case BLUE:
-                inniOuttiServo.setPosition(NECTAR_GAP);
+                targetPosition = NECTAR_GAP;
                 break;
             case YELLOW:
-                inniOuttiServo.setPosition(POLLEN_GAP);
+                targetPosition = POLLEN_GAP;
                 break;
             case RED:
-                inniOuttiServo.setPosition(NECTAR_GAP);
+                targetPosition = NECTAR_GAP;
                 break;
             default:
                 throw new IllegalArgumentException("Unsupported ball colour: " + colour);
         }
+
+        boolean positionChanged = !hasCommandedPosition
+                || Double.compare(commandedPosition, targetPosition) != 0;
+        if (positionChanged) {
+            inniOuttiServo.setPosition(targetPosition);
+            commandedPosition = targetPosition;
+            hasCommandedPosition = true;
+        }
+        return positionChanged;
     }
 }

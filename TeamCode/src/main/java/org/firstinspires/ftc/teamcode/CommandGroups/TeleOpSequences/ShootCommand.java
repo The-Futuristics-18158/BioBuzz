@@ -23,6 +23,7 @@ public class ShootCommand extends CommandBase {
     private double myFlywheelSpeed;
     private int shotColour = InniOutti.NO_BALL;
     private boolean atSpeed;
+    private boolean hoodNeedsSettle;
 
     /**
      * Constructs a new TemplateCommand.
@@ -48,6 +49,7 @@ public class ShootCommand extends CommandBase {
         // Reset timers or initial states
         atSpeed=false;
         shotColour = InniOutti.NO_BALL;
+        hoodNeedsSettle = false;
     }
 
     /**
@@ -61,7 +63,7 @@ public class ShootCommand extends CommandBase {
         if (shotColour == InniOutti.NO_BALL) {
             shotColour = inniOutti.getBallColour();
             if (shotColour != InniOutti.NO_BALL) {
-                inniOutti.setBallColour(shotColour);
+                hoodNeedsSettle = inniOutti.setBallColour(shotColour);
                 switch (shotColour) {
                     case InniOutti.BLUE:
                     case InniOutti.RED:
@@ -73,7 +75,9 @@ public class ShootCommand extends CommandBase {
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
                 }
-                inniOuttiSettleTimer.reset();
+                if (hoodNeedsSettle) {
+                    inniOuttiSettleTimer.reset();
+                }
             }
         }
 
@@ -99,7 +103,7 @@ public class ShootCommand extends CommandBase {
     @Override
     public boolean isFinished() {
         return atSpeed
-                && inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
+                && (!hoodNeedsSettle || inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS);
     }
 
     /**
