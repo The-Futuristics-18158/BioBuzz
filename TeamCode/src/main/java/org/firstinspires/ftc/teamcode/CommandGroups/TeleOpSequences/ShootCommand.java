@@ -19,7 +19,7 @@ public class ShootCommand extends CommandBase {
 
     private final SimplifiedFlywheel shooter;
     private final InniOutti inniOutti;
-    private final ElapsedTime hoodSettleTimer = new ElapsedTime();
+    private final ElapsedTime inniOuttiSettleTimer = new ElapsedTime();
     private double myFlywheelSpeed;
     private int shotColour = InniOutti.NO_BALL;
     private boolean atSpeed;
@@ -73,7 +73,7 @@ public class ShootCommand extends CommandBase {
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
                 }
-                hoodSettleTimer.reset();
+                inniOuttiSettleTimer.reset();
             }
         }
 
@@ -99,7 +99,7 @@ public class ShootCommand extends CommandBase {
     @Override
     public boolean isFinished() {
         return atSpeed
-                && hoodSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
+                && inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
     }
 
     /**
