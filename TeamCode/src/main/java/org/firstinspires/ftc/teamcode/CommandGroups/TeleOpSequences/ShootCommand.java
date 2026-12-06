@@ -1,9 +1,7 @@
 package org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences;
 
-import com.acmerobotics.dashboard.FtcDashboard;
 import com.arcrobotics.ftclib.command.CommandBase;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.InniOutti;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
@@ -16,12 +14,15 @@ import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
  */
 public class ShootCommand extends CommandBase {
 
-    SimplifiedFlywheel shooter;
-    InniOutti inniOutti;
+    private static final double HOOD_SETTLE_SECONDS = 0.3;
+    private static final double FLYWHEEL_SPEED_TOLERANCE = 15.0;
 
+    private final SimplifiedFlywheel shooter;
+    private final InniOutti inniOutti;
+    private final ElapsedTime hoodSettleTimer = new ElapsedTime();
     private double myFlywheelSpeed;
-
-    boolean atSpeed;
+    private int shotColour = InniOutti.NO_BALL;
+    private boolean atSpeed;
 
     /**
      * Constructs a new TemplateCommand.
@@ -32,6 +33,7 @@ public class ShootCommand extends CommandBase {
     public ShootCommand() {
         // Add required subsystems (e.g., addRequirements(RobotContainer.drivesystem);)
         addRequirements(RobotContainer.shooter);
+        addRequirements(RobotContainer.inniOutti);
         shooter = RobotContainer.shooter;
         inniOutti = RobotContainer.inniOutti;
     }
@@ -45,12 +47,7 @@ public class ShootCommand extends CommandBase {
     public void initialize() {
         // Reset timers or initial states
         atSpeed=false;
-        if (inniOutti.BLUE == inniOutti.getCurrentColour() || inniOutti.RED == inniOutti.getCurrentColour()){
-            setSpeed(1500.0);
-        } else {
-            setSpeed(1490.0);
-        }
-
+        shotColour = InniOutti.NO_BALL;
     }
 
     /**
@@ -61,12 +58,30 @@ public class ShootCommand extends CommandBase {
     @Override
     public void execute() {
         // Periodic control logic
+        if (shotColour == InniOutti.NO_BALL) {
+            shotColour = inniOutti.getBallColour();
+            if (shotColour != InniOutti.NO_BALL) {
+                inniOutti.setBallColour(shotColour);
+                switch (shotColour) {
+                    case InniOutti.BLUE:
+                    case InniOutti.RED:
+                        setSpeed(1500.0);
+                        break;
+                    case InniOutti.YELLOW:
+                        setSpeed(1475.0);
+                        break;
+                    default:
+                        throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
+                }
+                hoodSettleTimer.reset();
+            }
+        }
+
         double currentFlywheelSpeed= shooter.GetFlywheelSpeed();
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
 
-        if(currentFlywheelSpeed>(myFlywheelSpeed-20) && currentFlywheelSpeed<(myFlywheelSpeed+20)) {
-            atSpeed=true;
-        }
+        atSpeed = shotColour != InniOutti.NO_BALL
+                && Math.abs(currentFlywheelSpeed - myFlywheelSpeed) < FLYWHEEL_SPEED_TOLERANCE;
     }
 
     public void setSpeed(double targetSpeed) {
@@ -83,7 +98,8 @@ public class ShootCommand extends CommandBase {
      */
     @Override
     public boolean isFinished() {
-        return atSpeed;
+        return atSpeed
+                && hoodSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
     }
 
     /**

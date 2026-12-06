@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
@@ -10,29 +8,24 @@ import org.firstinspires.ftc.teamcode.RobotContainer;
 
 /**
  * Subsystem to tilt the shooter hood to the desired angle to control shot trajectory.
- * Valid angle positions range between 0.0 and 0.1.
+ * The hood is positioned for the selected ball color.
  *
  * @author superzokabear
  */
 public class InniOutti extends SubsystemBase {
 
-    private final double POLLEN_GAP=0.76;
-    private final double NECTAR_GAP=0.0;
+    private static final double POLLEN_GAP = 0.76;
+    private static final double NECTAR_GAP = 0.0;
 
     public static final int YELLOW=1;
     public static final int RED=2;
     public static final int BLUE=3;
+    public static final int NO_BALL=0;
 
-    // Current requested hood servo position
-    public static double hoodPosition;
-    private Servo inniOuttiServo;
-    private ColorSensor uptakeSensor;
+    private final Servo inniOuttiServo;
+    private final ColorSensor uptakeSensor;
 
-    // Servo movement limits
-    public final double maxAngle = 0.1; // Maximum allowable angle position is 0.1
-    public final double minAngle = 0.0; // Minimum allowable angle position is 0.0
-
-    private int finalColour=BLUE;
+    private int finalColour = NO_BALL;
 
     /**
      * Initializes the shooter hood tilt subsystem, configures servo direction,
@@ -50,22 +43,12 @@ public class InniOutti extends SubsystemBase {
 
     }
 
-//    public setBallGap() {
-//
-//    }
-
-    private int getColour() {
+    public int getBallColour() {
         int ballRedness;
         int ballBlueness;
         int ballGreenness;
 
-
-//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Alphaness", uptakeSensor.alpha());
-//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Redness", uptakeSensor.red());
-//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Greenness", uptakeSensor.green());
-//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Blueness", uptakeSensor.blue());
-        RobotContainer.telemetrySubsystem.addData("Ball Present: ", ballPresent());
-        RobotContainer.telemetrySubsystem.addData("Colour (1=Yellow 2=Red 3=Blue): ", finalColour);
+        boolean present = ballPresent();
 
         ballRedness=uptakeSensor.red();
         ballBlueness=uptakeSensor.blue();
@@ -76,7 +59,7 @@ public class InniOutti extends SubsystemBase {
         //Yellow: alpha=129, red=112, green=180, blue=97
         //Red(ESTIMATION): alpha=159, red=140, green=150, blue=120
 
-        if(ballPresent()) {
+        if(present) {
 
             if(ballBlueness>72) {  // was 220
                 finalColour=BLUE;
@@ -87,42 +70,32 @@ public class InniOutti extends SubsystemBase {
                     finalColour=RED;
                 }
             }
+        } else {
+            finalColour = NO_BALL;
         }
+
+        RobotContainer.telemetrySubsystem.addData("Ball Present: ", present);
+        RobotContainer.telemetrySubsystem.addData("Colour (0=No ball, 1=Yellow, 2=Red, 3=Blue): ", finalColour);
         return finalColour;
     }
 
     private boolean ballPresent() {
-
-        boolean ballHere=false;
-        int ballAlphaness;
-        ballAlphaness= uptakeSensor.alpha();
-
-        if(ballAlphaness<40) {
-            ballHere=false;
-        } else {
-            ballHere=true;
-        }
-        return ballHere;
+        return uptakeSensor.alpha() >= 40;
     }
 
-    public int getCurrentColour() {
-        return finalColour;
-    }
-
-    /**
-     * Method called periodically by the command scheduler to constrain and apply hood tilt servo positions.
-     *
-     * @author superzokabear
-     */
-    @Override
-    public void periodic() {
-            getColour();
-            if(finalColour==BLUE || finalColour==RED) {
+    public void setBallColour(int colour) {
+        switch (colour) {
+            case BLUE:
                 inniOuttiServo.setPosition(NECTAR_GAP);
-            }
-
-            if(finalColour==YELLOW) {
+                break;
+            case YELLOW:
                 inniOuttiServo.setPosition(POLLEN_GAP);
-            }
+                break;
+            case RED:
+                inniOuttiServo.setPosition(NECTAR_GAP);
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported ball colour: " + colour);
         }
     }
+}
