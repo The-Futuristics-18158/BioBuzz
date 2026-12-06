@@ -46,9 +46,9 @@ public class ShootCommand extends CommandBase {
         // Reset timers or initial states
         atSpeed=false;
         if (inniOutti.BLUE == inniOutti.getCurrentColour() || inniOutti.RED == inniOutti.getCurrentColour()){
-            setSpeed(2100.0);
+            setSpeed(1500.0);
         } else {
-            setSpeed(1465.0);
+            setSpeed(1475.0);
         }
 
     }

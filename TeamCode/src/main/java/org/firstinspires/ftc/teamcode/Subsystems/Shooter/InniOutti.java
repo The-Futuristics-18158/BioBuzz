@@ -16,10 +16,8 @@ import org.firstinspires.ftc.teamcode.RobotContainer;
  */
 public class InniOutti extends SubsystemBase {
 
-    private final double POLLEN_GAP=0.35; // was 0.34
-    private final double NECTAR_GAP=0.76;  // was 0.75
-    private final double SAFE_POSITION=0.4;
-    private double target_gap;
+    private final double POLLEN_GAP=0.76;
+    private final double NECTAR_GAP=0.0;
 
     public static final int YELLOW=1;
     public static final int RED=2;
@@ -34,9 +32,6 @@ public class InniOutti extends SubsystemBase {
     public final double maxAngle = 0.1; // Maximum allowable angle position is 0.1
     public final double minAngle = 0.0; // Minimum allowable angle position is 0.0
 
-    public final double pollenAngle=0.75;
-    public final double nectarAngle=0;
-
     private int finalColour=BLUE;
 
     /**
@@ -49,7 +44,6 @@ public class InniOutti extends SubsystemBase {
         // Initializer
         inniOuttiServo = RobotContainer.ActiveOpMode.hardwareMap.get(Servo.class, "inniOuttiServo");
         inniOuttiServo.setDirection(Servo.Direction.FORWARD);
-        target_gap=SAFE_POSITION;
 
         uptakeSensor = RobotContainer.ActiveOpMode.hardwareMap.get(ColorSensor.class, "uptakeSensor");
         ((NormalizedColorSensor) uptakeSensor).setGain(1);
@@ -66,11 +60,12 @@ public class InniOutti extends SubsystemBase {
         int ballGreenness;
 
 
-        RobotContainer.telemetrySubsystem.addData("Ball Uptake Alphaness", uptakeSensor.alpha());
-        RobotContainer.telemetrySubsystem.addData("Ball Uptake Redness", uptakeSensor.red());
-        RobotContainer.telemetrySubsystem.addData("Ball Uptake Greenness", uptakeSensor.green());
-        RobotContainer.telemetrySubsystem.addData("Ball Uptake Blueness", uptakeSensor.blue());
-
+//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Alphaness", uptakeSensor.alpha());
+//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Redness", uptakeSensor.red());
+//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Greenness", uptakeSensor.green());
+//        RobotContainer.telemetrySubsystem.addData("Ball Uptake Blueness", uptakeSensor.blue());
+        RobotContainer.telemetrySubsystem.addData("Ball Present: ", ballPresent());
+        RobotContainer.telemetrySubsystem.addData("Colour (1=Yellow 2=Red 3=Blue): ", finalColour);
 
         ballRedness=uptakeSensor.red();
         ballBlueness=uptakeSensor.blue();
@@ -83,10 +78,10 @@ public class InniOutti extends SubsystemBase {
 
         if(ballPresent()) {
 
-            if(ballBlueness>220) {
+            if(ballBlueness>85) {  // was 220
                 finalColour=BLUE;
             } else {
-                if(ballGreenness>90) {
+                if(ballGreenness>85) {
                     finalColour=YELLOW;
                 } else {
                     finalColour=RED;
@@ -102,7 +97,7 @@ public class InniOutti extends SubsystemBase {
         int ballAlphaness;
         ballAlphaness= uptakeSensor.alpha();
 
-        if(ballAlphaness<60) {
+        if(ballAlphaness<40) {
             ballHere=false;
         } else {
             ballHere=true;
@@ -123,11 +118,11 @@ public class InniOutti extends SubsystemBase {
     public void periodic() {
             getColour();
             if(finalColour==BLUE || finalColour==RED) {
-                inniOuttiServo.setPosition(nectarAngle);
+                inniOuttiServo.setPosition(NECTAR_GAP);
             }
 
             if(finalColour==YELLOW) {
-                inniOuttiServo.setPosition(pollenAngle);
+                inniOuttiServo.setPosition(POLLEN_GAP);
             }
         }
     }
