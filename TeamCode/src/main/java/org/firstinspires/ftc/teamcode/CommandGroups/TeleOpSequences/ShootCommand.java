@@ -48,7 +48,7 @@ public class ShootCommand extends CommandBase {
         if (inniOutti.BLUE == inniOutti.getCurrentColour() || inniOutti.RED == inniOutti.getCurrentColour()){
             setSpeed(1500.0);
         } else {
-            setSpeed(1475.0);
+            setSpeed(1490.0);
         }
 
     }
@@ -64,7 +64,7 @@ public class ShootCommand extends CommandBase {
         double currentFlywheelSpeed= shooter.GetFlywheelSpeed();
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
 
-        if(currentFlywheelSpeed>(myFlywheelSpeed-15) && currentFlywheelSpeed<(myFlywheelSpeed+15)) {
+        if(currentFlywheelSpeed>(myFlywheelSpeed-20) && currentFlywheelSpeed<(myFlywheelSpeed+20)) {
             atSpeed=true;
         }
     }

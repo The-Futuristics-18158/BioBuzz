@@ -78,10 +78,10 @@ public class InniOutti extends SubsystemBase {
 
         if(ballPresent()) {
 
-            if(ballBlueness>85) {  // was 220
+            if(ballBlueness>72) {  // was 220
                 finalColour=BLUE;
             } else {
-                if(ballGreenness>85) {
+                if(ballGreenness>72) {
                     finalColour=YELLOW;
                 } else {
                     finalColour=RED;
