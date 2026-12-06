@@ -3,7 +3,10 @@ package org.firstinspires.ftc.teamcode.Subsystems.Cameras;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+
+import java.util.List;
 
 /**
  * Limelight 3A vision subsystem responsible for AprilTag fiducial detection, targeting,
@@ -15,6 +18,8 @@ public class LimeLight extends SubsystemBase {
 
     // Limelight hardware device interface
     private Limelight3A limeLight;
+    boolean tagSeenOnce;
+    int tagCount;
 
     /**
      * Initializes the Limelight camera from the hardware map, configures polling rate,
@@ -23,6 +28,9 @@ public class LimeLight extends SubsystemBase {
      * @author gbuckholtz
      */
     public LimeLight() {
+        // tracking to see if we have ever seen a tag, useful for conditional auto
+        tagSeenOnce = false;
+        tagCount = 0;
         // Retrieve the Limelight hardware device from the active OpMode's hardware map
         limeLight = RobotContainer.ActiveOpMode.hardwareMap.get(Limelight3A.class, "limeLight");
 
@@ -44,6 +52,15 @@ public class LimeLight extends SubsystemBase {
     @Override
     public void periodic() {
         // Future orientation updates can be passed here to aid MegaTag localization
+        LLResult llResult = limeLight.getLatestResult();
+        List <LLResultTypes.FiducialResult> results = llResult.getFiducialResults();
+        RobotContainer.telemetrySubsystem.addData("NumberOfTagsSeen", results.size());
+        tagCount = results.size();
+        if(tagCount > 0 && tagSeenOnce == false){
+            tagSeenOnce = true;
+
+        }
+        RobotContainer.telemetrySubsystem.addData("seenTagOnce", tagSeenOnce);
     }
 
     /**
@@ -63,12 +80,23 @@ public class LimeLight extends SubsystemBase {
     /**
      * Retrieves the latest vision detection results from the Limelight camera.
      *
-     * @author gbuckholtz
+     * @author easdnadbs (Lonan)
      *
      * @return the latest LLResult containing fiducial results, botpose, and targeting metrics
      */
     public LLResult getLimeLightResults() {
         // Query the latest result from the Limelight driver
         return limeLight.getLatestResult();
+    }
+    public int numberOfTags(){
+
+        return tagCount;
+    }
+
+    public void resetTagSeenOnce() {
+        tagSeenOnce = false;
+    }
+    public boolean hasTagSeenOnce(){
+        return tagSeenOnce;
     }
 }

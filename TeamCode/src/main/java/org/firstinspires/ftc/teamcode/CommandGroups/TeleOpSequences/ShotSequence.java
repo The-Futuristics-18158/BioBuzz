@@ -35,7 +35,7 @@ public class ShotSequence extends SequentialCommandGroup {
      * @param shotDelay delay in seconds before commencing the shot sequence
      */
     public ShotSequence(double shotDelay) {
-        // Require intake and ramp lift subsystems
+        // Require intake, shooter, and kicker
         addRequirements(RobotContainer.intake);
         addRequirements(RobotContainer.kickerSubsystem);
         addRequirements(RobotContainer.shooter);
@@ -70,6 +70,7 @@ public class ShotSequence extends SequentialCommandGroup {
      */
     @Override
     public void end(boolean interrupted) {
+        super.end(interrupted);
         RobotContainer.kickerSubsystem.stop();
         RobotContainer.intake.intakeStop();
     }
