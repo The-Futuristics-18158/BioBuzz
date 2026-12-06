@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
 public class ShootCommand extends CommandBase {
 
     private static final double HOOD_SETTLE_SECONDS = 0.3;
-    private static final double FLYWHEEL_SPEED_TOLERANCE = 15.0;
+    private static final double FLYWHEEL_SPEED_TOLERANCE = 20.0;
 
     private final SimplifiedFlywheel shooter;
     private final InniOutti inniOutti;
@@ -70,7 +70,7 @@ public class ShootCommand extends CommandBase {
                         setSpeed(1500.0);
                         break;
                     case InniOutti.YELLOW:
-                        setSpeed(1475.0);
+                        setSpeed(1550.0);
                         break;
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
@@ -82,10 +82,15 @@ public class ShootCommand extends CommandBase {
         }
 
         double currentFlywheelSpeed= shooter.GetFlywheelSpeed();
+        double flywheelSpeedError = Math.abs(currentFlywheelSpeed - myFlywheelSpeed);
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
+        RobotContainer.telemetrySubsystem.addData("Shoot Detected Colour", shotColour);
+        RobotContainer.telemetrySubsystem.addData("Shoot Target RPM", myFlywheelSpeed);
+        RobotContainer.telemetrySubsystem.addData("Shoot Speed Error", flywheelSpeedError);
 
         atSpeed = shotColour != InniOutti.NO_BALL
-                && Math.abs(currentFlywheelSpeed - myFlywheelSpeed) < FLYWHEEL_SPEED_TOLERANCE;
+                && flywheelSpeedError <= FLYWHEEL_SPEED_TOLERANCE;
+        RobotContainer.telemetrySubsystem.addData("Shoot At Speed", atSpeed);
     }
 
     public void setSpeed(double targetSpeed) {
@@ -102,8 +107,12 @@ public class ShootCommand extends CommandBase {
      */
     @Override
     public boolean isFinished() {
-        return atSpeed
-                && (!hoodNeedsSettle || inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS);
+        boolean hoodSettled = !hoodNeedsSettle
+                || inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
+        boolean readyToShoot = atSpeed && hoodSettled;
+        RobotContainer.telemetrySubsystem.addData("Shoot Hood Settled", hoodSettled);
+        RobotContainer.telemetrySubsystem.addData("Shoot Ready", readyToShoot);
+        return readyToShoot;
     }
 
     /**
