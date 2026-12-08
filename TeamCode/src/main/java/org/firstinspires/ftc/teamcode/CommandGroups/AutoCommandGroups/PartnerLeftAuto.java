@@ -26,7 +26,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
     // before we have to park
     public static final double MAX_PARTNER_DELAY = 25.0;
     public static final double AUTO_DURATION_SECONDS = 30.0;
-    public static final double PARKING_RESERVE_SECONDS = 5.0;
+    public static final double PARKING_RESERVE_SECONDS = 4.0;
     boolean TagSeen;
     SequentialCommandGroup cmd;
     // Constructor
@@ -52,8 +52,8 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
                         new SequentialCommandGroup(
                                 new ShootAll(),
                                 new Pause(0.1),
-                                new MoveToPose(1.0, 2.0, new Pose2d(1.2, 0.3, new Rotation2d(Math.toRadians(15.0)))),
-                                new MoveToPose(1.0, 2.0, new Pose2d(1.5, 0.38, new Rotation2d(Math.toRadians(15.0)))),
+                                new MoveToPose(1.5, 2.0, new Pose2d(1.2, 0.3, new Rotation2d(Math.toRadians(15.0)))),
+                                new MoveToPose(1.5, 2.0, new Pose2d(1.5, 0.38, new Rotation2d(Math.toRadians(15.0)))),
                                 new ParallelRaceGroup(
                                         new IntakeRunEndless(),
                                         new Pause(7.0)
@@ -77,8 +77,8 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
                 ),
 
                 // 3. Always runs afterward (park)
-                new MoveToPose(1.0, 1.0, new Pose2d(1.1, 0.3, new Rotation2d(Math.toRadians(180.0)))),
-                new MoveToPose(1.0, 1.0, new Pose2d(1.1, 1.4, new Rotation2d(Math.toRadians(180.0))))
+                new MoveToPose(1.75, 2.0, new Pose2d(1.1, 0.3, new Rotation2d(Math.toRadians(180.0)))),
+                new MoveToPose(1.75, 2.0, new Pose2d(1.1, 1.4, new Rotation2d(Math.toRadians(180.0))))
         );
     }
 }

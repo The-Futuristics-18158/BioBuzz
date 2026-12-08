@@ -38,7 +38,7 @@ public class KickerSubsystem extends SubsystemBase {
     private static final double KICKER_DOWN = 0.0;
 
     // Tunable duration constant in seconds to rotate the kicker approximately 180 degrees
-    public static double KICK_PAUSE_DURATION_SECONDS = 0.35;
+    public static double KICK_PAUSE_DURATION_SECONDS = 0.6;
 
     private ElapsedTime kickTimer = new ElapsedTime();
     private boolean isKicking = false;
@@ -77,7 +77,7 @@ public class KickerSubsystem extends SubsystemBase {
         leftDistance=leftKickerSensor.getDistance(DistanceUnit.MM);
         rightDistance=rightKickerSensor.getDistance(DistanceUnit.MM);
 
-        if(kickTimer.milliseconds()>1000.0) {
+        if(kickTimer.seconds()>KICK_PAUSE_DURATION_SECONDS) {
             park();
         }
         RobotContainer.telemetrySubsystem.addData("Timer in MS", kickTimer.milliseconds());

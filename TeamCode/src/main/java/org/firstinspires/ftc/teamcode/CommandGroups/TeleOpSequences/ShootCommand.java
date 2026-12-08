@@ -24,6 +24,7 @@ public class ShootCommand extends CommandBase {
     private int shotColour = InniOutti.NO_BALL;
     private boolean atSpeed;
     private boolean hoodNeedsSettle;
+    private boolean noBall = false;
 
     /**
      * Constructs a new TemplateCommand.
@@ -50,6 +51,7 @@ public class ShootCommand extends CommandBase {
         atSpeed=false;
         shotColour = InniOutti.NO_BALL;
         hoodNeedsSettle = false;
+        noBall = false;
     }
 
     /**
@@ -70,7 +72,7 @@ public class ShootCommand extends CommandBase {
                         setSpeed(1475.0); // was 1475 - good
                         break;
                     case InniOutti.YELLOW:
-                        setSpeed(1475.0); // was 1545 - good, sometimes low
+                        setSpeed(1475.0); // was 1475 - good, ironically
                         break;
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
@@ -78,6 +80,8 @@ public class ShootCommand extends CommandBase {
                 if (hoodNeedsSettle) {
                     inniOuttiSettleTimer.reset();
                 }
+            } else {
+                noBall = true; // this is not a good fix... need to cancel higher command to prevent kick.
             }
         }
 
@@ -109,7 +113,7 @@ public class ShootCommand extends CommandBase {
     public boolean isFinished() {
         boolean hoodSettled = !hoodNeedsSettle
                 || inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
-        boolean readyToShoot = atSpeed && hoodSettled;
+        boolean readyToShoot = (atSpeed && hoodSettled) || noBall;
         RobotContainer.telemetrySubsystem.addData("Shoot Hood Settled", hoodSettled);
         RobotContainer.telemetrySubsystem.addData("Shoot Ready", readyToShoot);
         return readyToShoot;

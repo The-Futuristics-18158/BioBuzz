@@ -34,6 +34,8 @@ public class SoloGarden extends SequentialCommandGroup {
                         1.5,
                         1.0,
                         AutoFunctions.redVsBlue((new Pose2d(-1.5, 0.3, new Rotation2d(Math.toRadians(0)))))),
+
+                // Quick turn to face the garden
                 new TurnTo(90.0, false, 1.0),
 
                 // Position in front of garden
@@ -41,6 +43,7 @@ public class SoloGarden extends SequentialCommandGroup {
                         1.5,
                         1.0,
                         AutoFunctions.redVsBlue((new Pose2d(-1.20, 1.6, new Rotation2d(Math.toRadians(90.0)))))),
+
                 new TurnTo(180.0, false, 0.5),
 
                 // Turn on intake and move to garden
