@@ -27,6 +27,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Cameras.LimeLight;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Sensors.GoalTargeting;
 import org.firstinspires.ftc.teamcode.Subsystems.Sensors.UptakeSensor;
+import org.firstinspires.ftc.teamcode.Subsystems.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.InniOutti;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.KickerSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
@@ -79,7 +80,8 @@ public class RobotContainer {
     public static DistanceSensor leftKickerSensor;
     public static DistanceSensor rightKickerSensor;
     public static Intake intake;
-    public static SimplifiedFlywheel shooter;
+    //public static SimplifiedFlywheel shooter;
+    public static Flywheel shooter;
     public static LimeLight limeLight;
     public static UptakeSensor uptakeSensor;
     public static GoalTargeting targeting;
@@ -152,7 +154,8 @@ public class RobotContainer {
         inniOutti = new InniOutti();
         kickerSubsystem = new KickerSubsystem();
         intake = new Intake();
-        shooter = new SimplifiedFlywheel();
+        //shooter = new SimplifiedFlywheel();
+        shooter = new Flywheel();
         limeLight = new LimeLight();
         uptakeSensor = new UptakeSensor();
         targeting = new GoalTargeting();

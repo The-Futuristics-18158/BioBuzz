@@ -5,6 +5,7 @@ import com.arcrobotics.ftclib.command.CommandBase;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.RobotContainer;
+import org.firstinspires.ftc.teamcode.Subsystems.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.InniOutti;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
 
@@ -16,7 +17,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
  */
 public class ShootCommand extends CommandBase {
 
-    SimplifiedFlywheel shooter;
+    Flywheel shooter;
     InniOutti inniOutti;
 
     private double myFlywheelSpeed;

@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.Commands.Drive;
 
 import com.arcrobotics.ftclib.command.CommandBase;
 import com.arcrobotics.ftclib.controller.PIDController;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.Utility.Utils;
 
@@ -25,6 +27,11 @@ public class ManualDrive extends CommandBase {
     private double boostPowerFacter = 0.35;
     private double slowPowerFactor = 0.4;
 
+    // Acceleration limiter
+    final double MAX_ACCEL = 1.0;  // max robot acceleration (m/s2)
+    double old_dX, old_dY;
+    ElapsedTime deltat;
+
     /**
      * Constructs a ManualDrive command requiring the drivetrain subsystem.
      *
@@ -33,6 +40,9 @@ public class ManualDrive extends CommandBase {
     public ManualDrive() {
         // Require drivetrain
         addRequirements(RobotContainer.drivesystem);
+
+        // Elapsed time between execution intervals
+        deltat = new ElapsedTime();
     }
 
     /**
@@ -44,6 +54,9 @@ public class ManualDrive extends CommandBase {
     public void initialize() {
         m_PIDTarget = null;
         m_pidDelay = 10;
+        old_dX=0.0;
+        old_dY = 0.0;
+        deltat.reset();
     }
 
     /**
@@ -101,6 +114,23 @@ public class ManualDrive extends CommandBase {
         dX *= powerFactor;
         dY *= powerFactor;
         omega *= powerFactor;
+
+        // limit acceleration of robot to MAX_ACCEL - to reduce change of wheel-slide
+        double t = deltat.seconds();
+                if ((dX > old_dX + t*MAX_ACCEL) && (old_dX>0))
+                    dX = old_dX + t*MAX_ACCEL;
+                if ((dX <  old_dX - t*MAX_ACCEL) && (old_dX<0))
+                    dX = old_dX - t*MAX_ACCEL;
+
+                if ((dY > old_dY + t*MAX_ACCEL) && (old_dY>0))
+                    dY = old_dY + t*MAX_ACCEL;
+                if ((dY <  old_dY - t*MAX_ACCEL) && (old_dY<0))
+                    dY = old_dY - t*MAX_ACCEL;
+
+        // save speeds for use next time
+        old_dX = dX;
+        old_dY = dY;
+        deltat.reset();
 
         // Command field-oriented drive
         RobotContainer.drivesystem.FieldDrive(dX, dY, omega);
