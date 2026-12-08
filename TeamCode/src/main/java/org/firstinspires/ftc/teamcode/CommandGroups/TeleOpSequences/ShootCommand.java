@@ -67,10 +67,10 @@ public class ShootCommand extends CommandBase {
                 switch (shotColour) {
                     case InniOutti.BLUE:
                     case InniOutti.RED:
-                        setSpeed(1500.0);
+                        setSpeed(1525.0);
                         break;
                     case InniOutti.YELLOW:
-                        setSpeed(1575.0);
+                        setSpeed(1560.0);
                         break;
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
