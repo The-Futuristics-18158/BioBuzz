@@ -83,7 +83,7 @@ public class InniOutti extends SubsystemBase {
     }
 
     private boolean ballPresent() {
-        return uptakeSensor.alpha() >= 250;
+        return uptakeSensor.alpha() >= 230;
     }
 
     public boolean setBallColour(int colour) {
