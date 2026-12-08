@@ -56,7 +56,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
                                 new MoveToPose(1.0, 2.0, new Pose2d(1.5, 0.38, new Rotation2d(Math.toRadians(15.0)))),
                                 new ParallelRaceGroup(
                                         new IntakeRunEndless(),
-                                        new Pause(5.0)
+                                        new Pause(7.0)
                                 )
                         ) {
                             @Override

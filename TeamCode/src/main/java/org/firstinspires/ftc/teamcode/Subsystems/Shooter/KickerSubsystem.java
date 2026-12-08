@@ -25,7 +25,7 @@ public class KickerSubsystem extends SubsystemBase {
 
     private boolean areKickersParked;
 
-    private final double PARKED_DISTANCE=30.0; //in mm
+    private final double PARKED_DISTANCE=60.0; //in mm
 
     private DistanceSensor uptakeSensor_DistanceSensor;
 
@@ -33,7 +33,8 @@ public class KickerSubsystem extends SubsystemBase {
     private double rightDistance;
 
     // Continuous servo power: 1.0 = forward/full speed, 0.5 = stopped
-    private static final double KICKER_UP = 0.5;
+    private static final double OLD_KICKER_UP = 0.5; // was 0.5 with big blue; changed to 0.35 after refactor
+    private static final double KICKER_UP = 0.35; // was 0.5 with big blue; changed to 0.35 after refactor
     private static final double KICKER_DOWN = 0.0;
 
     // Tunable duration constant in seconds to rotate the kicker approximately 180 degrees
@@ -99,7 +100,7 @@ public class KickerSubsystem extends SubsystemBase {
     public void kick() {
         kickTimer = new ElapsedTime();
         leftKickerServo.setPosition(KICKER_UP);
-        rightKickerServo.setPosition(KICKER_UP);
+        rightKickerServo.setPosition(OLD_KICKER_UP);
     }
 
     public void park() {

@@ -29,27 +29,32 @@ public class SoloGarden extends SequentialCommandGroup {
 
                 new ShootAll(),
 
-                // Turn towards the garden and get into position
+                // Move off of wall
                 new MoveToPose(
                         1.5,
                         1.0,
                         AutoFunctions.redVsBlue((new Pose2d(-1.5, 0.3, new Rotation2d(Math.toRadians(0)))))),
-
                 new TurnTo(90.0, false, 1.0),
 
-                // Alternate - Change approach to from the front.
+                // Position in front of garden
                 new MoveToPose(
                         1.5,
                         1.0,
-                        AutoFunctions.redVsBlue((new Pose2d(-1.20, 1.6, new Rotation2d(Math.toRadians(180)))))),
+                        AutoFunctions.redVsBlue((new Pose2d(-1.20, 1.6, new Rotation2d(Math.toRadians(90.0)))))),
+                new TurnTo(180.0, false, 0.5),
 
-                // Turn on Intake and Move to Corner of Garden - original
+                // Turn on intake and move to garden
                 new ParallelRaceGroup(
                         new IntakeRunEndless(),
                         new MoveToPose(
                                 0.5,
                                 1.0,
-                                AutoFunctions.redVsBlue((new Pose2d(-1.62, 1.6, new Rotation2d(Math.toRadians(180))))))),
+                                AutoFunctions.redVsBlue((new Pose2d(-1.5, 0.3, new Rotation2d(Math.toRadians(180))))))),
+                //Keep intake on for 1 extra second
+                new ParallelRaceGroup(
+                        new IntakeRunEndless(),
+                        new Pause(1.0)
+                ),
 
 //               // Original - Turn on Intake and Move to Corner of Garden
 //                 new ParallelRaceGroup(
@@ -68,8 +73,9 @@ public class SoloGarden extends SequentialCommandGroup {
                 //Moves to other side of hive and shoots pollen into it
 //                new MoveToPose(2.0, 2.0, new Pose2d(1.2, 0.9, new Rotation2d(Math.toRadians(180.0)))),//Big move
 //                new MoveToPose(1.0, 1.0, new Pose2d(1.2, 0.2, new Rotation2d(Math.toRadians(180.0)))),
-                new MoveToPose(1.85, 2.0, new Pose2d(1.61, 0.25, new Rotation2d(Math.toRadians(180.0)))),//Bigger move
 
+                //Move to other side of hive and shoot
+                new MoveToPose(1.85, 2.0, new Pose2d(1.61, 0.25, new Rotation2d(Math.toRadians(180.0)))),//Bigger move
                 new ShootAll(),
 
 //                //Takes pollen from a hive?
@@ -80,11 +86,11 @@ public class SoloGarden extends SequentialCommandGroup {
 //                new MoveToPose(1.0, 1.0, new Pose2d(1.56, 0.3, new Rotation2d(Math.toRadians(180.0)))),
 //                new ShootAll(),
 
-                //?
+                //Park
                 new MoveToPose(1.0, 1.0, new Pose2d(1.2, 0.3, new Rotation2d(Math.toRadians(180.0)))),
                 new MoveToPose(1.0, 1.0, new Pose2d(1.2, 1.4, new Rotation2d(Math.toRadians(180.0))))
 
-               //
+
 
 
         );
