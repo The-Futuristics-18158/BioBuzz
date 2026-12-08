@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences;
 import com.arcrobotics.ftclib.command.CommandBase;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.RobotContainer;
+import org.firstinspires.ftc.teamcode.Subsystems.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.InniOutti;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter.SimplifiedFlywheel;
 
@@ -17,7 +18,7 @@ public class ShootCommand extends CommandBase {
     private static final double HOOD_SETTLE_SECONDS = 0.3;
     private static final double FLYWHEEL_SPEED_TOLERANCE = 20.0;
 
-    private final SimplifiedFlywheel shooter;
+    private final Flywheel shooter;
     private final InniOutti inniOutti;
     private final ElapsedTime inniOuttiSettleTimer = new ElapsedTime();
     private double myFlywheelSpeed;
