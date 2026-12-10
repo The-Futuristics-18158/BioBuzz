@@ -43,10 +43,10 @@ public class PartnerRightAuto extends SequentialCommandGroup {
                 new ShootAll(),
 
                 //Push off wall
-                new MoveToPose(1.5, 2.0, new Pose2d(-1.4, 0.3, new Rotation2d(Math.toRadians(0.0)))),
+                new MoveToPose(1.5, 2.0, AutoFunctions.redVsBlue(new Pose2d(-1.4, 0.3, new Rotation2d(Math.toRadians(0.0))))),
 
                 //Get into garden intake position
-                new TurnTo(180.0, false, 1.0), // was 90.0
+                new TurnTo(AutoFunctions.redVsBlue(180.0), false, 1.0), // was 90.0
                 new MoveToPose(
                         1.5,
                         2.0,
@@ -70,10 +70,10 @@ public class PartnerRightAuto extends SequentialCommandGroup {
                 ),
 
                 //Push off wall
-                new MoveToPose(1.5, 2.0, new Pose2d(-1.4, 1.58, new Rotation2d(Math.toRadians(180.0)))),
+                new MoveToPose(1.5, 2.0, AutoFunctions.redVsBlue(new Pose2d(-1.4, 1.58, new Rotation2d(Math.toRadians(180.0))))),
 
                 // Turn back to the start position
-                new TurnTo(0, false, 1.0),
+                new TurnTo(AutoFunctions.redVsBlue(0.0), false, 1.0),
 
                 //Go back to starting position
                 new MoveToPose(
@@ -108,8 +108,8 @@ public class PartnerRightAuto extends SequentialCommandGroup {
                 ),
 
                 //Park
-                new MoveToPose(1.75, 2.0, new Pose2d(-1.3, 1.0, new Rotation2d(Math.toRadians(0.0)))),
-                new MoveToPose(1.75, 2.0, new Pose2d(0.6, 1.4, new Rotation2d(Math.toRadians(0.0))))
+                new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(-1.3, 1.0, new Rotation2d(Math.toRadians(0.0))))),
+                new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(0.6, 1.4, new Rotation2d(Math.toRadians(0.0)))))
         );
     }
 }

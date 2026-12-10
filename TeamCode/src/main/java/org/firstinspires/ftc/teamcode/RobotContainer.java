@@ -156,6 +156,7 @@ public class RobotContainer {
         limeLight = new LimeLight();
         uptakeSensor = new UptakeSensor();
         targeting = new GoalTargeting();
+        ledsubsystem = new Blinkin();
     }
 
     /**
@@ -214,7 +215,10 @@ public class RobotContainer {
                 new InstantCommand(() -> targeting.EnableAutoTargeting(!targeting.isAutoTargetingEnabled())));
 
         // Set Limelight to AprilTag pipeline (0)
-        limeLight.SetPipelineMode(0);
+        if (isRedAlliance())
+            limeLight.SetPipelineMode(1);
+        else
+            limeLight.SetPipelineMode(0);
 
         toolOp.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
                 new InstantCommand(() ->shooter.inkFlywheelSpeed(50.0)
@@ -245,7 +249,10 @@ public class RobotContainer {
         CurrentRobotMode = Modes.AutoInit;
 
         // Switch Limelight to AprilTag pipeline
-        limeLight.SetPipelineMode(0);
+        if (isRedAlliance())
+            limeLight.SetPipelineMode(1);
+        else
+            limeLight.SetPipelineMode(0);
     }
 
     /**

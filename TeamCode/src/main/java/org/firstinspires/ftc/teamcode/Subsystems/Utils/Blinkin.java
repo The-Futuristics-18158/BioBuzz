@@ -41,26 +41,26 @@ public class Blinkin extends SubsystemBase {
         }
 
         // Check if Limelight has a valid target for shooting (AprilTag ID 24 for Red, 20 for Blue)
-        LLResult results = RobotContainer.limeLight.getLimeLightResults();
-        if (results != null && results.isValid() && results.getFiducialResults() != null &&
-                !results.getFiducialResults().isEmpty() && results.getStaleness() < 100) {
-            for (int i = 0; i < results.getFiducialResults().size(); ++i) {
-                if ((RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 24) ||
-                        (!RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 20)) {
-                    // Set purple/violet pattern when target is locked
-                    blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.VIOLET);
-                }
-            }
-        }
+        //LLResult results = RobotContainer.limeLight.getLimeLightResults();
+        //if (results != null && results.isValid() && results.getFiducialResults() != null &&
+        //        !results.getFiducialResults().isEmpty() && results.getStaleness() < 100) {
+        //    for (int i = 0; i < results.getFiducialResults().size(); ++i) {
+        //        if ((RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 24) ||
+        //                (!RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 20)) {
+        //            // Set purple/violet pattern when target is locked
+        //            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.VIOLET);
+        //        }
+        //    }
+        //}
 
         // Check if robot is in the safe zone to shoot
-        if (RobotContainer.targeting.IsRobotInAllowableShotZone()) {
-            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
-        }
+        //if (RobotContainer.targeting.IsRobotInAllowableShotZone()) {
+        //    blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
+        //}
 
         // Show fancy green pattern if currently in vacuum mode
-        if (RobotContainer.isVacuuming) {
-            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.SINELON_FOREST_PALETTE);
-        }
+        //if (RobotContainer.isVacuuming) {
+        //    blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.SINELON_FOREST_PALETTE);
+        //}
     }
 }
