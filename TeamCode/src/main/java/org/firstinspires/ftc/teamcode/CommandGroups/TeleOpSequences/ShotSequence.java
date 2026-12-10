@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences;
 
+import com.arcrobotics.ftclib.command.ConditionalCommand;
 import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.ParallelRaceGroup;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
@@ -7,7 +8,6 @@ import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import org.firstinspires.ftc.teamcode.Commands.Shoot.WaitForKickersParked;
 import org.firstinspires.ftc.teamcode.Commands.Utility.Pause;
 import org.firstinspires.ftc.teamcode.RobotContainer;
-import org.firstinspires.ftc.teamcode.Subsystems.Shooter.KickerSubsystem;
 
 /**
  * Sequential command group for executing a shot into the alliance goal.
@@ -45,18 +45,24 @@ public class ShotSequence extends SequentialCommandGroup {
             addCommands(new Pause(shotDelay));
         }
 
+        ShootCommand shootCommand = new ShootCommand();
+
         addCommands(
-                new ShootCommand(), //not tuned, looks to be right
+                shootCommand, //not tuned, looks to be right
 
-              // new InstantCommand(() -> RobotContainer.intake.intakeStop()),
+                // Only kick and wait for kickers if ShootCommand actually detected a ball
+                new ConditionalCommand(
+                        new SequentialCommandGroup(
+                                new InstantCommand(() -> RobotContainer.kickerSubsystem.kick()),
 
-                //
-                new InstantCommand(() -> RobotContainer.kickerSubsystem.kick()),
-
-                // Wait for the kickers to cycle back to parked, with a timeout in case the sensors never report it
-                new ParallelRaceGroup(
-                        new WaitForKickersParked(),
-                        new Pause(3.0)
+                                // Wait for the kickers to cycle back to parked, with a timeout in case the sensors never report it
+                                new ParallelRaceGroup(
+                                        new WaitForKickersParked(),
+                                        new Pause(3.0)
+                                )
+                        ),
+                        new InstantCommand(),
+                        shootCommand::hasBall
                 )
         );
     }
