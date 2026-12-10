@@ -175,20 +175,24 @@ public class RobotContainer {
                 AutoFunctions.redVsBlue(new Pose2d(0.0, 0.0, new Rotation2d(Math.toRadians(-90.0)))))));
 
         // (Driver) Shooting Controls: RIGHT_BUMPER executes shooting sequence
-        driverOp.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileHeld(new ShotSequence());
+        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileHeld(new ShotSequence());
 
         // (Driver) Vacuum Mode: Y button toggles vacuum mode on/off
         // driverOp.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(new VacuumModeOn(), new VacuumModeOff());
         driverOp.getGamepadButton(GamepadKeys.Button.Y).whenPressed(new IntakeRunEndless());
 
+        // (Driver) Vacuum Mode: Y button toggles vacuum mode on/off
+        // driverOp.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(new VacuumModeOn(), new VacuumModeOff());
+        driverOp.getGamepadButton(GamepadKeys.Button.X).whenPressed(new ReverseIntakeCommand());
+
 
         // (Driver) Intake Systems: LEFT_BUMPER runs intake and uptake control in parallel
-        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenHeld(
+        driverOp.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenHeld(
                 new IntakeCommand());
 
         // (Driver) Reverse Intake: LEFT_TRIGGER reverses intake
-        Trigger leftTrigger = new Trigger(() -> (RobotContainer.ActiveOpMode.gamepad1.left_trigger > 0.5));
-        leftTrigger.whileActiveOnce(new ReverseIntakeCommand());
+        // Trigger leftTrigger = new Trigger(() -> (RobotContainer.ActiveOpMode.gamepad1.left_trigger > 0.5));
+        // leftTrigger.whileActiveOnce(new ReverseIntakeCommand());
 
         // (Driver) Intake Sequence: B button runs full intake sequence
         driverOp.getGamepadButton(GamepadKeys.Button.B).whenHeld(new IntakeSequence());

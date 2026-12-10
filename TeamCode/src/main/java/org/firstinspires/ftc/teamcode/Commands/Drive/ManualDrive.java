@@ -21,9 +21,9 @@ public class ManualDrive extends CommandBase {
 
     // Power scaling factors
     private double powerFactor;
-    private double basePowerFacter = 1.0;
-    private double boostPowerFacter = 0.0;
-    private double slowPowerFactor = 0.6;
+    private double basePowerFacter = 0.75;
+    private double boostPowerFacter = 0.25;
+    private double slowPowerFactor = 0.4;
 
     /**
      * Constructs a ManualDrive command requiring the drivetrain subsystem.
@@ -92,8 +92,7 @@ public class ManualDrive extends CommandBase {
         }
 
         // Calculate power factor with trigger boost
-        // powerFactor = basePowerFacter + (speedTrigger * boostPowerFacter);
-        powerFactor = basePowerFacter - (speedTrigger * slowPowerFactor);
+        powerFactor = basePowerFacter + (speedTrigger * boostPowerFacter);
 
         // Scale by maximum drivetrain linear velocity
         powerFactor = powerFactor * RobotContainer.drivesystem.MAX_SPEED;

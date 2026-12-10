@@ -72,7 +72,7 @@ public class ShootCommand extends CommandBase {
                         setSpeed(1475.0); // was 1475 - good
                         break;
                     case InniOutti.YELLOW:
-                        setSpeed(1475.0); // was 1475 - good, ironically
+                        setSpeed(1425.0); // was 1475 - good, ironically
                         break;
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
