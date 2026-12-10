@@ -25,8 +25,10 @@ public class SimplifiedFlywheel extends SubsystemBase {
     private final double MAXRPM = 6000.0;
     private final double TICKSPStoRPM = (1.0 / 28.0) * 60.0;
 
-    // Flywheel target and actual velocity
+    // Flywheel target, persistent offset, and actual velocity
     public static double targetSpeed;
+    private double baseTargetSpeed;
+    private double speedOffset;
     private double leftCurrentSpeed;
     private double rightCurrentSpeed;
     int ticksPerRev = 28; // as this motor’s spec has 28 pulses (ticks) per rotation
@@ -58,7 +60,9 @@ public class SimplifiedFlywheel extends SubsystemBase {
         flywheelMotorRight.setPower(0.0);
         flywheelMotorLeft.setPower(0.0);
 
-        // Target speed defaults to 0.0 RPM
+        // Target speed and persistent offset default to 0.0 RPM for this OpMode
+        baseTargetSpeed = 0.0;
+        speedOffset = 0.0;
         targetSpeed = 0.0;
 
     }
@@ -89,33 +93,70 @@ public class SimplifiedFlywheel extends SubsystemBase {
         FtcDashboard dashboard = FtcDashboard.getInstance();
         Telemetry dashboardTelemetry = dashboard.getTelemetry();
         dashboardTelemetry.addData("Desired Flywheel Speed (RPM)", targetSpeed);
+        dashboardTelemetry.addData("Flywheel Speed Offset (RPM)", speedOffset);
         dashboardTelemetry.addData("Left Flywheel Speed (RPM)", leftCurrentSpeed);
         dashboardTelemetry.addData("Right Flywheel Speed (RPM)", rightCurrentSpeed);
         dashboardTelemetry.update();
     }
 
     /**
-     * Sets the desired target speed for the shooter flywheel in RPM.
+     * Sets the desired base target speed for the shooter flywheel in RPM,
+     * preserving any persistent speed offset applied during the OpMode.
      *
      * @author superzokabear
      *
-     * @param RPM the desired flywheel speed in revolutions per minute
+     * @param RPM the desired base flywheel speed in revolutions per minute
      */
     public void SetFlywheelSpeed(double RPM) {
-        // Update commanded flywheel speed
-        targetSpeed = RPM;
+        // Update commanded base flywheel speed and apply persistent offset
+        baseTargetSpeed = RPM;
+        updateTargetSpeed();
     }
 
     public double GetFlywheelSpeed() {
         return leftCurrentSpeed;
     }
 
-public void inkFlywheelSpeed(double newSpeed){
-        targetSpeed=targetSpeed+newSpeed;
-}
-    public void decFlywheelSpeed(double newSpeed){
-        targetSpeed=targetSpeed-newSpeed;
+    /**
+     * Increments the persistent flywheel speed offset by the given RPM delta
+     * and updates the active target speed if the flywheel is running.
+     *
+     * @author superzokabear
+     *
+     * @param deltaSpeed the amount in RPM to increase the flywheel speed offset
+     */
+    public void inkFlywheelSpeed(double deltaSpeed) {
+        speedOffset += deltaSpeed;
+        updateTargetSpeed();
     }
+
+    /**
+     * Decrements the persistent flywheel speed offset by the given RPM delta
+     * and updates the active target speed if the flywheel is running.
+     *
+     * @author superzokabear
+     *
+     * @param deltaSpeed the amount in RPM to decrease the flywheel speed offset
+     */
+    public void decFlywheelSpeed(double deltaSpeed) {
+        speedOffset -= deltaSpeed;
+        updateTargetSpeed();
+    }
+
+    /**
+     * Recomputes the effective target flywheel speed from the base speed and persistent offset.
+     * Keeps the flywheel stopped when the base speed is 0 RPM or less.
+     *
+     * @author superzokabear
+     */
+    private void updateTargetSpeed() {
+        if (baseTargetSpeed <= 0.0) {
+            targetSpeed = 0.0;
+        } else {
+            targetSpeed = Math.max(0.0, Math.min(MAXRPM, baseTargetSpeed + speedOffset));
+        }
+    }
+
     /**
      * Retrieves the current measured flywheel speed in RPM.
      *
