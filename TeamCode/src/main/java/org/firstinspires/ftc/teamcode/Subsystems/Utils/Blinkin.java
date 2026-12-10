@@ -33,10 +33,21 @@ public class Blinkin extends SubsystemBase {
      */
     @Override
     public void periodic() {
-        // Show team alliance color as default base pattern
-        if (RobotContainer.isRedAlliance()) {
+
+        // Blinkin priority is
+        // - first show good target as WHITE
+        // - then show tags near but off target as GREEN
+        // - then show alliance color as BLUE or RED
+        if ((RobotContainer.limeLight.numberOfTags() == 4) &&
+                (Math.abs(RobotContainer.limeLight.getLimeLightResults().getTx()) < 0.5)) {
+            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.WHITE);
+        } else if (RobotContainer.limeLight.numberOfTags() == 4) {
+            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
+        } else if (RobotContainer.isRedAlliance()) {
+            // Show team alliance color as default base pattern
             blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.RED);
         } else {
+            // Show team alliance color as default base pattern
             blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.BLUE);
         }
 
