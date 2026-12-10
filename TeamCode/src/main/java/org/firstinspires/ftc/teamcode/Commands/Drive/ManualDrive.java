@@ -23,7 +23,7 @@ public class ManualDrive extends CommandBase {
     private double powerFactor;
     private double basePowerFacter = 0.75;
     private double boostPowerFacter = 0.25;
-    private double slowPowerFactor = 0.4;
+    private double slowPowerFactor = -0.5;
 
     /**
      * Constructs a ManualDrive command requiring the drivetrain subsystem.
@@ -59,6 +59,7 @@ public class ManualDrive extends CommandBase {
         double dY = -RobotContainer.ActiveOpMode.gamepad1.left_stick_y;
         double omega = -3.0 * RobotContainer.ActiveOpMode.gamepad1.right_stick_x;
         double speedTrigger = RobotContainer.ActiveOpMode.gamepad1.right_trigger;
+        double slowTrigger = RobotContainer.ActiveOpMode.gamepad1.left_trigger;
 
         // Invert X and Y for blue alliance so forward always matches driver perspective
         if (!RobotContainer.isRedAlliance) {
@@ -92,7 +93,7 @@ public class ManualDrive extends CommandBase {
         }
 
         // Calculate power factor with trigger boost
-        powerFactor = basePowerFacter + (speedTrigger * boostPowerFacter);
+        powerFactor = basePowerFacter + (speedTrigger * boostPowerFacter) + (slowTrigger * slowPowerFactor) ;
 
         // Scale by maximum drivetrain linear velocity
         powerFactor = powerFactor * RobotContainer.drivesystem.MAX_SPEED;
