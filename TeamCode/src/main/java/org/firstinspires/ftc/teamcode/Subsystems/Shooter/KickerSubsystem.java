@@ -32,8 +32,8 @@ public class KickerSubsystem extends SubsystemBase {
     private double rightDistance;
 
     // Continuous servo power: 1.0 = forward/full speed, 0.5 = stopped
-    private static final double LEFT_KICKER_UP = 0.38; // was 0.5 with big blue; changed to 0.35 after refactor
-    private static final double RIGHT_KICKER_UP = 0.40; // was 0.5 with big blue; changed to 0.35 after refactor
+    private static final double LEFT_KICKER_UP = 0.42; // was 0.5 with big blue; changed to 0.35 after refactor
+    private static final double RIGHT_KICKER_UP = 0.42; // was 0.5 with big blue; changed to 0.35 after refactor
     private static final double KICKER_DOWN = 0.02;
 
     // Tunable duration constant in seconds to rotate the kicker approximately 180 degrees
