@@ -214,7 +214,7 @@ public class RobotContainer {
 //                new InstantCommand(() -> hoodtilt.SetHoodPosition(hoodtilt.GetHoodPosition() + 0.01)));
 
         // (Operator) Auto Targeting: START button toggles automated targeting
-        toolOp.getGamepadButton(GamepadKeys.Button.START).whenPressed(
+        driverOp.getGamepadButton(GamepadKeys.Button.START).whenPressed(
                 new InstantCommand(() -> targeting.EnableAutoTargeting(!targeting.isAutoTargetingEnabled())));
 
         // Set Limelight to AprilTag pipeline (0)
@@ -223,15 +223,15 @@ public class RobotContainer {
         else
             limeLight.SetPipelineMode(0);
 
-        toolOp.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
+        driverOp.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
                 new InstantCommand(() ->shooter.inkFlywheelSpeed(25.0)
         ));
 
-        toolOp.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
+        driverOp.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
                 new InstantCommand(() ->shooter.decFlywheelSpeed(25.0)
                 ));
 
-        toolOp.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
+        driverOp.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
                 new InstantCommand(() -> shooter.resetSpeedOffset()));
 
 
