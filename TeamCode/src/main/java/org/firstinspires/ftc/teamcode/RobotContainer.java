@@ -179,7 +179,7 @@ public class RobotContainer {
                 AutoFunctions.redVsBlue(new Pose2d(0.0, 0.0, new Rotation2d(Math.toRadians(-90.0)))))));
 
         // (Driver) Shooting Controls: RIGHT_BUMPER executes shooting sequence
-        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileHeld(new ShotSequence());
+        //driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileHeld(new ShotSequence());
 
         // (Driver) Vacuum Mode: Y button toggles vacuum mode on/off
         // driverOp.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(new VacuumModeOn(), new VacuumModeOff());
@@ -224,11 +224,11 @@ public class RobotContainer {
             limeLight.SetPipelineMode(0);
 
         toolOp.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
-                new InstantCommand(() ->shooter.inkFlywheelSpeed(50.0)
+                new InstantCommand(() ->shooter.inkFlywheelSpeed(25.0)
         ));
 
         toolOp.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
-                new InstantCommand(() ->shooter.decFlywheelSpeed(50.0)
+                new InstantCommand(() ->shooter.decFlywheelSpeed(25.0)
                 ));
 
         toolOp.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
@@ -236,7 +236,7 @@ public class RobotContainer {
 
 
         // turn to target & shoot
-        driverOp.getGamepadButton(GamepadKeys.Button.A).whenHeld(new SequentialCommandGroup(
+        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenHeld(new SequentialCommandGroup(
                 new TurnToTarget(1.5),
                 new ShootAll()));
     }
