@@ -16,10 +16,12 @@ public class ShootCommand extends CommandBase {
 
     private static final double HOOD_SETTLE_SECONDS = 0.3;
     private static final double FLYWHEEL_SPEED_TOLERANCE = 20.0;
+    private static final double NO_BALL_TIMEOUT_SECONDS = 0.8;
 
     private final SimplifiedFlywheel shooter;
     private final InniOutti inniOutti;
     private final ElapsedTime inniOuttiSettleTimer = new ElapsedTime();
+    private final ElapsedTime noBallTimer = new ElapsedTime();
     private double myFlywheelSpeed;
     private int shotColour = InniOutti.NO_BALL;
     private boolean atSpeed;
@@ -48,10 +50,12 @@ public class ShootCommand extends CommandBase {
     @Override
     public void initialize() {
         // Reset timers or initial states
-        atSpeed=false;
+        atSpeed = false;
+        myFlywheelSpeed = 0.0;
         shotColour = InniOutti.NO_BALL;
         hoodNeedsSettle = false;
         noBall = false;
+        noBallTimer.reset();
     }
 
     /**
@@ -62,7 +66,7 @@ public class ShootCommand extends CommandBase {
     @Override
     public void execute() {
         // Periodic control logic
-        if (shotColour == InniOutti.NO_BALL) {
+        if (shotColour == InniOutti.NO_BALL && !noBall) {
             shotColour = inniOutti.getBallColour();
             if (shotColour != InniOutti.NO_BALL) {
                 hoodNeedsSettle = inniOutti.setBallColour(shotColour);
@@ -72,7 +76,7 @@ public class ShootCommand extends CommandBase {
                         setSpeed(1475.0); // was 1475 - good
                         break;
                     case InniOutti.YELLOW:
-                        setSpeed(1475.0); // was 1475 - good, ironically
+                        setSpeed(1425.0); // was 1475 - good, ironically
                         break;
                     default:
                         throw new IllegalStateException("Unsupported detected ball colour: " + shotColour);
@@ -80,14 +84,11 @@ public class ShootCommand extends CommandBase {
                 if (hoodNeedsSettle) {
                     inniOuttiSettleTimer.reset();
                 }
-            } else {
-                noBall = true; // this is not a good fix... need to cancel higher command to prevent kick.
+            } else if (noBallTimer.seconds() >= NO_BALL_TIMEOUT_SECONDS) {
+                noBall = true;
             }
         }
 
-        if (shotColour != InniOutti.NO_BALL) {
-            myFlywheelSpeed = shooter.GetFlyWheelTargetSpeed();
-        }
         double currentFlywheelSpeed = shooter.GetFlywheelSpeed();
         double flywheelSpeedError = Math.abs(currentFlywheelSpeed - myFlywheelSpeed);
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
@@ -101,8 +102,17 @@ public class ShootCommand extends CommandBase {
     }
 
     public void setSpeed(double targetSpeed) {
+        myFlywheelSpeed=targetSpeed;
         shooter.SetFlywheelSpeed(targetSpeed);
-        myFlywheelSpeed = shooter.GetFlyWheelTargetSpeed();
+    }
+
+    /**
+     * Returns whether a ball was detected during this command run.
+     *
+     * @return true if a valid ball colour was detected and the command did not abort for no ball
+     */
+    public boolean hasBall() {
+        return shotColour != InniOutti.NO_BALL && !noBall;
     }
 
     /**
@@ -116,10 +126,11 @@ public class ShootCommand extends CommandBase {
     public boolean isFinished() {
         boolean hoodSettled = !hoodNeedsSettle
                 || inniOuttiSettleTimer.seconds() >= HOOD_SETTLE_SECONDS;
-        boolean readyToShoot = (atSpeed && hoodSettled) || noBall;
+        boolean readyToShoot = atSpeed && hoodSettled;
         RobotContainer.telemetrySubsystem.addData("Shoot Hood Settled", hoodSettled);
         RobotContainer.telemetrySubsystem.addData("Shoot Ready", readyToShoot);
-        return readyToShoot;
+        RobotContainer.telemetrySubsystem.addData("Shoot No Ball", noBall);
+        return readyToShoot || noBall;
     }
 
     /**

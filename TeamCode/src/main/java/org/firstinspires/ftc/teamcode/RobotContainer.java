@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.arcrobotics.ftclib.command.CommandOpMode;
 import com.arcrobotics.ftclib.command.CommandScheduler;
 import com.arcrobotics.ftclib.command.InstantCommand;
+import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.arcrobotics.ftclib.command.button.Trigger;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
@@ -14,9 +15,11 @@ import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.CommandGroups.ShootAll;
 import org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences.IntakeSequence;
 import org.firstinspires.ftc.teamcode.CommandGroups.TeleOpSequences.ShotSequence;
 import org.firstinspires.ftc.teamcode.Commands.Drive.ManualDrive;
+import org.firstinspires.ftc.teamcode.Commands.Drive.TurnToTarget;
 import org.firstinspires.ftc.teamcode.Commands.Intake.HuntMode.HuntModeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Intake.ReverseIntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Intake.IntakeCommand;
@@ -156,6 +159,7 @@ public class RobotContainer {
         limeLight = new LimeLight();
         uptakeSensor = new UptakeSensor();
         targeting = new GoalTargeting();
+        ledsubsystem = new Blinkin();
     }
 
     /**
@@ -175,26 +179,30 @@ public class RobotContainer {
                 AutoFunctions.redVsBlue(new Pose2d(0.0, 0.0, new Rotation2d(Math.toRadians(-90.0)))))));
 
         // (Driver) Shooting Controls: RIGHT_BUMPER executes shooting sequence
-        driverOp.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileHeld(new ShotSequence());
+        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileHeld(new ShotSequence());
 
         // (Driver) Vacuum Mode: Y button toggles vacuum mode on/off
         // driverOp.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(new VacuumModeOn(), new VacuumModeOff());
         driverOp.getGamepadButton(GamepadKeys.Button.Y).whenPressed(new IntakeRunEndless());
 
+        // (Driver) Vacuum Mode: Y button toggles vacuum mode on/off
+        // driverOp.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(new VacuumModeOn(), new VacuumModeOff());
+        driverOp.getGamepadButton(GamepadKeys.Button.X).whenPressed(new ReverseIntakeCommand());
+
 
         // (Driver) Intake Systems: LEFT_BUMPER runs intake and uptake control in parallel
-        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenHeld(
+        driverOp.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenHeld(
                 new IntakeCommand());
 
         // (Driver) Reverse Intake: LEFT_TRIGGER reverses intake
-        Trigger leftTrigger = new Trigger(() -> (RobotContainer.ActiveOpMode.gamepad1.left_trigger > 0.5));
-        leftTrigger.whileActiveOnce(new ReverseIntakeCommand());
+        // Trigger leftTrigger = new Trigger(() -> (RobotContainer.ActiveOpMode.gamepad1.left_trigger > 0.5));
+        // leftTrigger.whileActiveOnce(new ReverseIntakeCommand());
 
         // (Driver) Intake Sequence: B button runs full intake sequence
         driverOp.getGamepadButton(GamepadKeys.Button.B).whenHeld(new IntakeSequence());
 
         // (Driver) Hunt Mode: A button runs hunt mode
-        driverOp.getGamepadButton(GamepadKeys.Button.A).whenHeld(new HuntModeCommand());
+        //driverOp.getGamepadButton(GamepadKeys.Button.A).whenHeld(new HuntModeCommand());
 
 //        // (Driver) Ghost TeleOp: X button runs autonomous routine
 //        driverOp.getGamepadButton(GamepadKeys.Button.X).whenPressed(new ShotSequence());
@@ -210,7 +218,10 @@ public class RobotContainer {
                 new InstantCommand(() -> targeting.EnableAutoTargeting(!targeting.isAutoTargetingEnabled())));
 
         // Set Limelight to AprilTag pipeline (0)
-        limeLight.SetPipelineMode(0);
+        if (isRedAlliance())
+            limeLight.SetPipelineMode(1);
+        else
+            limeLight.SetPipelineMode(0);
 
         toolOp.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(
                 new InstantCommand(() ->shooter.inkFlywheelSpeed(50.0)
@@ -219,6 +230,11 @@ public class RobotContainer {
         toolOp.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(
                 new InstantCommand(() ->shooter.decFlywheelSpeed(50.0)
                 ));
+
+        // turn to target & shoot
+        driverOp.getGamepadButton(GamepadKeys.Button.A).whenHeld(new SequentialCommandGroup(
+                new TurnToTarget(1.5),
+                new ShootAll()));
     }
 
     /**
@@ -241,7 +257,10 @@ public class RobotContainer {
         CurrentRobotMode = Modes.AutoInit;
 
         // Switch Limelight to AprilTag pipeline
-        limeLight.SetPipelineMode(0);
+        if (isRedAlliance())
+            limeLight.SetPipelineMode(1);
+        else
+            limeLight.SetPipelineMode(0);
     }
 
     /**

@@ -6,152 +6,154 @@ import com.arcrobotics.ftclib.geometry.Pose2d;
 import com.arcrobotics.ftclib.geometry.Translation2d;
 import com.arcrobotics.ftclib.geometry.Vector2d;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
 import org.firstinspires.ftc.teamcode.RobotContainer;
 import org.firstinspires.ftc.teamcode.Utility.Utils;
 
-/**
- * Command that calculates the field angle toward the alliance goal target from current odometry,
- * and uses adaptive gain PID control with low-pass filtered error to turn the robot to face the target.
- *
- * @author gbuckholtz
- */
+/** A command to follow a path generated from input parameters
+ * */
 public class TurnToTarget extends CommandBase {
 
-    private double m_endangle;
-    private double m_timeout;
+    double m_endangle;
+    double m_timeout;
 
-    // Rotation speed and error
-    private double m_rotatespeed;
-    private double m_angleerror;
+    // speed to rotate robot - determined by PID controller
+    double m_rotatespeed;
+    double m_angleerror;
 
-    // Adaptive PID gains for rotation toward target
-    public static double kpmax = 0.11;
-    public static double kpmin = 0.04;
+    // PID gains for rotating robot towards ball target
+    public static double kpmax = 0.11; // was 0.15 Feb 5/2026 KN
+    public static double kpmin = 0.04; // was 0.05 Feb 5/2026 KN
     public static double kp_deg = 90.0;
-    public static double ki = 0.2;
+    public static double ki = 0.2; // 0.20;
     public static double ki_range = 5.0;
     public static double ki_zerorange = 0.5;
-    public static double kd = 0.019;
+    public static double kd = 0.0; //0.019; // 0.0035;
     public static double kd_deg = 110.0;
 
-    // Low-pass filtered error angle
-    private double filtered_error;
-    public static double LPFvalue = 0.93;
+    // filtered error angle
+    double filtered_error;
+    public static double LPFvalue = 0.6;
 
-    private PIDController pidController = new PIDController(kpmax, ki, kd);
+    PIDController pidController = new PIDController(kpmax, ki, kd);
 
-    // Timers
-    private ElapsedTime OnTargetTime;
-    private ElapsedTime TimeOutTime;
+    // on-target timer
+    ElapsedTime OnTargetTime;
 
-    /**
-     * Constructs a TurnToTarget command with a specified maximum timeout.
-     *
-     * @author gbuckholtz
-     *
-     * @param timeout maximum execution duration in seconds before timing out
-     */
+    // Timeout timer
+    ElapsedTime TimeOutTime;
+
+
+    /** Turn to/by angle
+     * Input: angle - degrees (-180<angle<180)
+     * relative - true if relative to current angle, false if absolute to field
+     * clockwise - true if rotate clockwise, false if counter-clockwise */
     public TurnToTarget(double timeout) {
-        // Require drivetrain subsystem
+
+        // Use addRequirements() here to declare subsystem dependencies.
         addRequirements(RobotContainer.drivesystem);
 
         m_timeout = timeout;
         OnTargetTime = new ElapsedTime();
         TimeOutTime = new ElapsedTime();
+
     }
 
-    /**
-     * Computes the initial target angle vector from odometry to the alliance goal, resets PID and timers.
-     *
-     * @author gbuckholtz
-     */
+    // Called when the command is initially scheduled.
     @Override
     public void initialize() {
-        // Current robot position and goal target
-        Pose2d pose = RobotContainer.odometry.getCurrentPos();
-        Translation2d targetPose = new Translation2d();
 
-        // Calculate target heading angle in degrees
-        double angle_rad = (new Vector2d(pose.getX() - targetPose.getX(), pose.getY() - targetPose.getY())).angle();
-        m_endangle = Math.toDegrees(angle_rad);
+        // our current facing angle
+        //double ourcurrentangle = RobotContainer.gyro.getYawAngle();
 
-        // Reset controller and timers
+        // determine target angle
+
+        // get our current position and the target position
+        //Pose2d pose = RobotContainer.odometry.getCurrentPos();
+        //Translation2d targetPose = RobotContainer.targeting.GetShotTaget();
+
+        // determine target angle
+        //double angle_rad = (new Vector2d(pose.getX() - targetPose.getX(), pose.getY() - targetPose.getY())).angle();
+        //m_endangle = Math.toDegrees(angle_rad);
+
+        // reset PID controller
         pidController.reset();
         m_angleerror = 0.0;
+
         OnTargetTime.reset();
         TimeOutTime.reset();
 
-        // Initial angle error
-        filtered_error = Utils.AngleDifference(m_endangle, RobotContainer.gyro.getYawAngle());
+        // determine initial error
+        filtered_error = 0.0;
+        //filtered_error = Utils.AngleDifference(m_endangle, RobotContainer.gyro.getYawAngle());
+
+        pidController.setP(0.10);
+        pidController.setI(0.35);
+
     }
 
-    /**
-     * Periodically calculates angle error, applies adaptive proportional and derivative gains,
-     * and drives robot rotation.
-     *
-     * @author gbuckholtz
-     */
+    // Called every time the scheduler runs while the command is scheduled.
     @Override
-    public void execute() {
-        // Compute angle error
-        m_angleerror = Utils.AngleDifference(m_endangle, RobotContainer.gyro.getYawAngle());
-
-        // Apply low-pass filter to error
-        filtered_error = LPFvalue * filtered_error + (1.0 - LPFvalue) * m_angleerror;
-
-        // Compute adaptive proportional gain based on distance to target
-        double pgain = kpmax - (kpmax - kpmin) * Math.abs(m_angleerror) / kp_deg;
-        pgain = Math.max(kpmin, pgain);
-        pgain = Math.min(kpmax, pgain);
-        pidController.setP(pgain);
-
-        // Enable integral action only within tight error band
-        if (Math.abs(m_angleerror) < ki_range)
-            pidController.setI(ki);
+    public void execute()
+    {
+        // determine speed to rotate robot<<
+        if (RobotContainer.limeLight.numberOfTags()>=3 &&
+                RobotContainer.limeLight.numberOfTags()<=4)
+            m_angleerror = RobotContainer.limeLight.getLimeLightResults().getTx();
         else
-            pidController.setI(0.0);
+            m_angleerror = 0;
 
-        // Reset integrator when very close to target to prevent oscillation
+
+        // apply LPF to angle error
+        filtered_error = LPFvalue*filtered_error + (1.0-LPFvalue)*m_angleerror;
+
+
+        // set p gain
+        //double pgain = kpmax - (kpmax - kpmin) * Math.abs(m_angleerror) / kp_deg;
+        //pgain = Math.max(kpmin, pgain);
+        //pgain = Math.min(kpmax, pgain);
+        //pidController.setP(pgain);
+
+        // only integrate if within 10deg
+        //if (Math.abs(m_angleerror) < ki_range)
+        //    pidController.setI(ki);
+        //else
+        //    pidController.setI(0.0);
+
+        // zero out the integrated error if very close to target
         if (Math.abs(m_angleerror) < ki_zerorange)
             pidController.reset();
 
-        // Compute derivative gain scaled by filtered error
-        double gain = Math.max(0.0, kd * (1.0 - Math.abs(filtered_error) / kd_deg));
-        pidController.setD(gain);
+        //double gain = Math.max(0.0, kd*(1.0-Math.abs(filtered_error)/kd_deg));
+        //pidController.setD(gain);
 
-        // Compute PID rotational velocity
+        // execute PID controller
         m_rotatespeed = pidController.calculate(m_angleerror);
 
-        // Command robot rotation
+        // rotate robot
         RobotContainer.drivesystem.RobotDrive(0.0, 0.0, m_rotatespeed);
 
-        // Reset on-target settling timer if error exceeds 1 degree
-        if (Math.abs(m_angleerror) >= 1.0)
+        // if we are within target, allow timer to count up
+        if (Math.abs(m_angleerror) >=0.5)
             OnTargetTime.reset();
+
+
+        // RobotContainer.Panels.FTCTelemetry.addData("TargetAngle", m_endangle);
+        // RobotContainer.Panels.FTCTelemetry.addData("AngleError", Math.max(-10.0, Math.min(10.0, m_angleerror)));
+        // RobotContainer.Panels.FTCTelemetry.update();
     }
 
-    /**
-     * Stops the robot drive when the command finishes or is interrupted.
-     *
-     * @author gbuckholtz
-     *
-     * @param interrupted true if interrupted by the scheduler
-     */
+    // Called once the command ends or is interrupted.
     @Override
     public void end(boolean interrupted) {
-        RobotContainer.drivesystem.RobotDrive(0.0, 0.0, 0.0);
+        // stop robot
+        RobotContainer.drivesystem.RobotDrive(0.0,0.0, 0.0);
     }
 
-    /**
-     * Determines whether the robot has maintained target alignment for >= 0.25 seconds or timed out.
-     *
-     * @author gbuckholtz
-     *
-     * @return true when target alignment duration or timeout is met
-     */
+    // Returns true when the command should end.
     @Override
     public boolean isFinished() {
-        return (OnTargetTime.seconds() > 0.25 || TimeOutTime.seconds() >= m_timeout);
+        // we are finished when within tolerance of target for required duration,
+        // or have timed out
+        return (OnTargetTime.seconds()>0.25 || TimeOutTime.seconds() >=m_timeout);
     }
 }

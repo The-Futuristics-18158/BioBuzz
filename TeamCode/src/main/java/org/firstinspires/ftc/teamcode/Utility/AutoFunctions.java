@@ -5,6 +5,7 @@ import com.arcrobotics.ftclib.geometry.Rotation2d;
 import com.arcrobotics.ftclib.geometry.Translation2d;
 
 import org.firstinspires.ftc.teamcode.RobotContainer;
+import org.opencv.core.Mat;
 
 /**
  * A utility class containing functions to mirror automated movements from the blue alliance side to the red alliance side.
@@ -48,7 +49,7 @@ public class AutoFunctions {
     public static Translation2d redVsBlue(Translation2d translation) {
         // If on red alliance, invert Y translation coordinate
         if (RobotContainer.isRedAlliance)
-            return new Translation2d(translation.getX(), -translation.getY());
+            return new Translation2d(-translation.getX(), -translation.getY());
         else
             return translation;
     }
@@ -68,7 +69,7 @@ public class AutoFunctions {
     public static Rotation2d redVsBlue(Rotation2d rotation) {
         // If on red alliance, invert rotation radians
         if (RobotContainer.isRedAlliance)
-            return new Rotation2d(-rotation.getRadians());
+            return new Rotation2d(rotation.getRadians() + Math.PI);
         else
             return rotation;
     }
@@ -87,7 +88,7 @@ public class AutoFunctions {
     public static double redVsBlue(double angle) {
         // If on red alliance, negate the angle; otherwise return unmodified
         if (RobotContainer.isRedAlliance)
-            return -angle;
+            return angle + 180.0;
         else
             return angle;
     }

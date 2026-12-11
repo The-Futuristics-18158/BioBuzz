@@ -33,34 +33,45 @@ public class Blinkin extends SubsystemBase {
      */
     @Override
     public void periodic() {
-        // Show team alliance color as default base pattern
-        if (RobotContainer.isRedAlliance()) {
+
+        // Blinkin priority is
+        // - first show good target as WHITE
+        // - then show tags near but off target as GREEN
+        // - then show alliance color as BLUE or RED
+        if ((RobotContainer.limeLight.numberOfTags() == 4) &&
+                (Math.abs(RobotContainer.limeLight.getLimeLightResults().getTx()) < 0.5)) {
+            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.WHITE);
+        } else if (RobotContainer.limeLight.numberOfTags() == 4) {
+            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
+        } else if (RobotContainer.isRedAlliance()) {
+            // Show team alliance color as default base pattern
             blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.RED);
         } else {
+            // Show team alliance color as default base pattern
             blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.BLUE);
         }
 
         // Check if Limelight has a valid target for shooting (AprilTag ID 24 for Red, 20 for Blue)
-        LLResult results = RobotContainer.limeLight.getLimeLightResults();
-        if (results != null && results.isValid() && results.getFiducialResults() != null &&
-                !results.getFiducialResults().isEmpty() && results.getStaleness() < 100) {
-            for (int i = 0; i < results.getFiducialResults().size(); ++i) {
-                if ((RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 24) ||
-                        (!RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 20)) {
-                    // Set purple/violet pattern when target is locked
-                    blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.VIOLET);
-                }
-            }
-        }
+        //LLResult results = RobotContainer.limeLight.getLimeLightResults();
+        //if (results != null && results.isValid() && results.getFiducialResults() != null &&
+        //        !results.getFiducialResults().isEmpty() && results.getStaleness() < 100) {
+        //    for (int i = 0; i < results.getFiducialResults().size(); ++i) {
+        //        if ((RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 24) ||
+        //                (!RobotContainer.isRedAlliance() && results.getFiducialResults().get(i).getFiducialId() == 20)) {
+        //            // Set purple/violet pattern when target is locked
+        //            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.VIOLET);
+        //        }
+        //    }
+        //}
 
         // Check if robot is in the safe zone to shoot
-        if (RobotContainer.targeting.IsRobotInAllowableShotZone()) {
-            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
-        }
+        //if (RobotContainer.targeting.IsRobotInAllowableShotZone()) {
+        //    blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.GREEN);
+        //}
 
         // Show fancy green pattern if currently in vacuum mode
-        if (RobotContainer.isVacuuming) {
-            blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.SINELON_FOREST_PALETTE);
-        }
+        //if (RobotContainer.isVacuuming) {
+        //    blinkin.setPattern(RevBlinkinLedDriver.BlinkinPattern.SINELON_FOREST_PALETTE);
+        //}
     }
 }
