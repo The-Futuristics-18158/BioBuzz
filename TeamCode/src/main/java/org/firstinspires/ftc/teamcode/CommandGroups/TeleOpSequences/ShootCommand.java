@@ -89,6 +89,9 @@ public class ShootCommand extends CommandBase {
             }
         }
 
+        if (shotColour != InniOutti.NO_BALL) {
+            myFlywheelSpeed = shooter.GetFlyWheelTargetSpeed();
+        }
         double currentFlywheelSpeed = shooter.GetFlywheelSpeed();
         double flywheelSpeedError = Math.abs(currentFlywheelSpeed - myFlywheelSpeed);
         RobotContainer.telemetrySubsystem.addData("Current Flywheel Speed", currentFlywheelSpeed);
@@ -102,8 +105,8 @@ public class ShootCommand extends CommandBase {
     }
 
     public void setSpeed(double targetSpeed) {
-        myFlywheelSpeed=targetSpeed;
         shooter.SetFlywheelSpeed(targetSpeed);
+        myFlywheelSpeed = shooter.GetFlyWheelTargetSpeed();
     }
 
     /**

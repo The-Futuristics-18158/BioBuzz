@@ -231,6 +231,10 @@ public class RobotContainer {
                 new InstantCommand(() ->shooter.decFlywheelSpeed(50.0)
                 ));
 
+        toolOp.getGamepadButton(GamepadKeys.Button.DPAD_LEFT).whenPressed(
+                new InstantCommand(() -> shooter.resetSpeedOffset()));
+
+
         // turn to target & shoot
         driverOp.getGamepadButton(GamepadKeys.Button.A).whenHeld(new SequentialCommandGroup(
                 new TurnToTarget(1.5),

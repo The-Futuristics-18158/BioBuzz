@@ -144,6 +144,17 @@ public class SimplifiedFlywheel extends SubsystemBase {
     }
 
     /**
+     * Resets the persistent flywheel speed offset to 0.0 RPM
+     * and updates the active target speed if the flywheel is running.
+     *
+     * @author gbuckholtz
+     */
+    public void resetSpeedOffset() {
+        speedOffset = 0.0;
+        updateTargetSpeed();
+    }
+
+    /**
      * Recomputes the effective target flywheel speed from the base speed and persistent offset.
      * Keeps the flywheel stopped when the base speed is 0 RPM or less.
      *
