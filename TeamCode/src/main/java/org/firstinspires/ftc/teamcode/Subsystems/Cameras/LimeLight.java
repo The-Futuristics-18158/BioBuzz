@@ -40,8 +40,6 @@ public class LimeLight extends SubsystemBase {
         // Start vision capture pipeline on the Limelight
         limeLight.start();
 
-        // Switch to default pipeline 0
-        limeLight.pipelineSwitch(0);
     }
 
     /**
