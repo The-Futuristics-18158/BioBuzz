@@ -190,7 +190,7 @@ public class Intake extends SubsystemBase {
      */
     public void intakeRun(boolean Agitate) {
         AgitateMode = Agitate;
-        TargetSpeed = 80.0;
+        TargetSpeed = 60.0;
         servoOn();
     }
 

@@ -24,9 +24,9 @@ import org.firstinspires.ftc.teamcode.Utility.AutoFunctions;
 public class PartnerLeftAuto extends SequentialCommandGroup {
     // this is the amount of time we can wait for our partner to tip the hive
     // before we have to park
-    public static final double MAX_PARTNER_DELAY = 25.0;
+    public static final double MAX_PARTNER_DELAY = 25.5;
     public static final double AUTO_DURATION_SECONDS = 30.0;
-    public static final double PARKING_RESERVE_SECONDS = 4.0;
+    public static final double PARKING_RESERVE_SECONDS = 4.5;
     boolean TagSeen;
     SequentialCommandGroup cmd;
     // Constructor
@@ -58,7 +58,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
                                         new IntakeRunEndless(),
                                         new Pause(7.0)
                                 )
-                        ) {
+                                ) {
                             @Override
                             public boolean isFinished() {
                                 return super.isFinished()
@@ -78,7 +78,7 @@ public class PartnerLeftAuto extends SequentialCommandGroup {
 
                 // 3. Always runs afterward (park)
                 new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(1.1, 0.3, new Rotation2d(Math.toRadians(180.0))))),
-                new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(1.1, 1.4, new Rotation2d(Math.toRadians(180.0)))))
+                new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(1.1, 1.44, new Rotation2d(Math.toRadians(180.0)))))
         );
     }
 }

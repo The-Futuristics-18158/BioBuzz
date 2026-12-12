@@ -25,7 +25,7 @@ public class PartnerRightAuto extends SequentialCommandGroup {
 
     // this is the amount of time we can try to fill the hive before we have to park
     public static final double AUTO_DURATION_SECONDS = 30.0;
-    public static final double PARKING_RESERVE_SECONDS = 5.0;
+    public static final double PARKING_RESERVE_SECONDS = 4.0;
     boolean TagSeen;
     SequentialCommandGroup cmd;
 
@@ -109,7 +109,7 @@ public class PartnerRightAuto extends SequentialCommandGroup {
 
                 //Park
                 new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(-1.3, 1.0, new Rotation2d(Math.toRadians(0.0))))),
-                new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(0.6, 1.4, new Rotation2d(Math.toRadians(0.0)))))
+                new MoveToPose(1.75, 2.0, AutoFunctions.redVsBlue(new Pose2d(0.75, 1.44, new Rotation2d(Math.toRadians(0.0)))))
         );
     }
 }

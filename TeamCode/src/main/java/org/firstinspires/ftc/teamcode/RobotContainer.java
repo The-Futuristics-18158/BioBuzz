@@ -273,7 +273,7 @@ public class RobotContainer {
         CurrentRobotMode = Modes.Auto;
 
         // Switch Limelight to AprilTag pipeline
-        limeLight.SetPipelineMode(0);
+        // limeLight.SetPipelineMode(0);
     }
 
     /**

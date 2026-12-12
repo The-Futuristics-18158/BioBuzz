@@ -62,9 +62,9 @@ public class InniOutti extends SubsystemBase {
         //Red(ESTIMATION): alpha=159, red=140, green=150, blue=120
 
         if(present) {
-            // see notes for new config when uptake sensor was moved on 12/6
             // refactored to relative colors
-            if(ballGreenness >= ballBlueness && ballGreenness >= ballRedness) {  // when blue; blue= 4100; red is 525; green is 1200
+            if(ballGreenness >= ballBlueness &&
+                    ballGreenness >= ballRedness) {  // when blue; blue= 4100; red is 525; green is 1200
                 finalColour=YELLOW;
             } else {
                 if(ballBlueness >= ballRedness) {  // when yellow; blue is 1300; red is 2400; green is 4000
