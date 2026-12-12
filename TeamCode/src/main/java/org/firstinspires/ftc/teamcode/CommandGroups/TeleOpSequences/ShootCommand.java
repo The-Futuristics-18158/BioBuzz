@@ -16,7 +16,7 @@ public class ShootCommand extends CommandBase {
 
     private static final double HOOD_SETTLE_SECONDS = 0.3;
     private static final double FLYWHEEL_SPEED_TOLERANCE = 20.0;
-    private static final double NO_BALL_TIMEOUT_SECONDS = 0.8;
+    private static final double NO_BALL_TIMEOUT_SECONDS = 0.7;
 
     private final SimplifiedFlywheel shooter;
     private final InniOutti inniOutti;

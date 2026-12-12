@@ -28,6 +28,14 @@ public class ShootAll extends SequentialCommandGroup {
                 //new Pause(1.25),
                 new ShotSequence(),
                 //new Pause(1.25),
+                new ShotSequence(),
+                // new Pause(1.25),
+                new ShotSequence(),
+                //new Pause(1.25),
+                new ShotSequence(),
+                // new Pause(1.25),
+                new ShotSequence(),
+                //new Pause(1.25),
                 new ShotSequence()
                 //new Pause(1.25)
         );
