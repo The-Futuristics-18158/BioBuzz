@@ -14,8 +14,8 @@ import org.firstinspires.ftc.teamcode.RobotContainer;
  */
 public class InniOutti extends SubsystemBase {
 
-    private static final double POLLEN_GAP = 0.76;
-    private static final double NECTAR_GAP = 0.0;
+    private static final double POLLEN_GAP = 0.67;
+    private static final double NECTAR_GAP = 0.45;
 
     public static final int YELLOW=1;
     public static final int RED=2;
